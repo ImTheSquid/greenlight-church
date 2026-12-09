@@ -157,7 +157,17 @@ const shows = await getArchivedShows()
     }
 
     .site-nav {
-        margin-block-end: 3rem;
+        position: absolute;
+        inset-block-start: var(--space-page);
+        inset-inline-start: var(--space-page);
+        display: flex;
+    }
+
+    @media (max-width: 32em) {
+        .site-nav {
+            position: static;
+            margin-block-end: var(--space-page);
+        }
     }
 
     .site-nav__link {
