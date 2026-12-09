@@ -1,8 +1,27 @@
-export async function getArchivedAlbum(slug: string) {
+const ALBUM_HOST = "https://night.jackhogan.me"
+
+type AlbumMetadata = {
+	cover?: string
+	tracks?: { file: string }[]
+}
+
+/** The same manifest the audio server uses to build album downloads. */
+export async function getAlbumMetadata(): Promise<Record<string, AlbumMetadata>> {
+	try {
+		const response = await fetch(`${ALBUM_HOST}/albums.json`, {
+			signal: AbortSignal.timeout(8000),
+		})
+		return response.ok ? (await response.json()) : {}
+	} catch {
+		return {}
+	}
+}
+
+export async function getArchivedAlbum(slug: string, metadata?: AlbumMetadata) {
 	try {
 		const [lossless, compressed] = await Promise.all(
 			[".zip", ".aac.zip"].map(async (extension) => {
-				const url = `https://night.jackhogan.me/albums/${slug}${extension}`
+				const url = `${ALBUM_HOST}/albums/${slug}${extension}`
 				const response = await fetch(url, {
 					method: "HEAD",
 					cache: "no-store",
@@ -20,7 +39,20 @@ export async function getArchivedAlbum(slug: string) {
 			}),
 		)
 		if (!lossless || !compressed) return null
+		// Night stores recordings and covers in directories named for the show
+		// date. Prefer that calendar day to YouTube's later upload date.
+		const paths = [
+			metadata?.cover,
+			...(metadata?.tracks ?? []).map((track) => track.file),
+		]
+		const recordedDate = paths
+			.map((path) => path?.match(/\/(\d{4}-\d{2}-\d{2})\//)?.[1])
+			.find(Boolean) ?? ""
 		return {
+			coverUrl: metadata?.cover
+				? `${ALBUM_HOST}/audio/${metadata.cover.split("/").map(encodeURIComponent).join("/")}`
+				: null,
+			recordedDate,
 			losslessUrl: lossless.url,
 			losslessSize: lossless.size,
 			compressedUrl: compressed.url,

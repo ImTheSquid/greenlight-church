@@ -25,84 +25,105 @@ const shows = await getArchivedShows()
                             </span>
                         </span>
 
-                        <article class="show">
-                            <figure class="show__media">
-                                {show.thumbnailUrl ? (
+                        <article class="show" aria-labelledby={`show-${show.playlistId}`}>
+                            <div class="show__heading">
+                                <h2
+                                    id={`show-${show.playlistId}`}
+                                    aria-label={show.date ? `${show.title}, ${show.date}` : show.title}
+                                >{show.date || show.title}</h2>
+                            </div>
+                            {show.coverUrl && (
+                                <figure class="show__cover">
                                     <img
-                                        src={show.thumbnailUrl}
-                                        width="1280"
-                                        height="720"
+                                        src={show.coverUrl}
+                                        width="640"
+                                        height="640"
                                         loading="lazy"
                                         decoding="async"
-                                        alt=""
+                                        alt={`${show.title} album artwork`}
                                     />
-                                ) : (
-                                    <div
-                                        class="show__placeholder"
-                                        aria-hidden="true"
+                                </figure>
+                            )}
+                            <div class="show__actions">
+                                <a
+                                    class="show__action show__watch"
+                                    href={show.watchUrl}
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    Watch all
+                                </a>
+                                <details class="download">
+                                    <summary
+                                        class="show__action download__trigger"
                                     >
-                                        <span>No image</span>
-                                    </div>
-                                )}
-                            </figure>
-
-                            <div class="show__content">
-                                <h2>{show.title}</h2>
-                                {show.date ? (
-                                    <p class="show__date">{show.date.toUpperCase()}</p>
-                                ) : null}
-                                <div class="show__actions">
-                                    <a
-                                        class="show__action show__watch"
-                                        href={show.watchUrl}
-                                        target="_blank"
-                                        rel="noopener"
-                                    >
-                                        Watch
-                                    </a>
-                                    <details class="download">
-                                        <summary
-                                            class="show__action download__trigger"
+                                        Download album
+                                        <span
+                                            class="download__caret"
+                                            aria-hidden="true"
                                         >
-                                            Download
-                                            <span
-                                                class="download__caret"
-                                                aria-hidden="true"
+                                            <svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="m2 5 6 6 6-6" stroke="currentColor" stroke-width="1.5" /></svg>
+                                        </span>
+                                    </summary>
+                                    <ul class="download__menu">
+                                        <li>
+                                            <a
+                                                href={show.losslessUrl}
                                             >
-                                                ▾
-                                            </span>
-                                        </summary>
-                                        <ul class="download__menu">
-                                            <li>
-                                                <a
-                                                    href={show.losslessUrl}
-                                                    download
+                                                LOSSLESS
+                                                <span
+                                                    class="download__hint"
                                                 >
-                                                    LOSSLESS
-                                                    <span
-                                                        class="download__hint"
-                                                    >
-                                                        FLAC{show.losslessSize ? ` · ${show.losslessSize}` : ""}
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a
-                                                    href={show.compressedUrl}
-                                                    download
+                                                    ALAC{show.losslessSize ? ` · ${show.losslessSize}` : ""}
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a
+                                                href={show.compressedUrl}
+                                            >
+                                                COMPRESSED
+                                                <span
+                                                    class="download__hint"
                                                 >
-                                                    COMPRESSED
-                                                    <span
-                                                        class="download__hint"
-                                                    >
-                                                        AAC{show.compressedSize ? ` · ${show.compressedSize}` : ""}
-                                                    </span>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </div>
+                                                    AAC{show.compressedSize ? ` · ${show.compressedSize}` : ""}
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </details>
                             </div>
+
+                            <section class="performances" aria-labelledby={`performances-${show.playlistId}`}>
+                                <h3 id={`performances-${show.playlistId}`}>Performances</h3>
+                                {show.performances.length > 0 ? (
+                                    <ol class="performances__list">
+                                        {show.performances.map((performance, index) => (
+                                            <li>
+                                                <a class="performance" href={performance.watchUrl} target="_blank" rel="noopener">
+                                                    <span class="performance__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                                                    <span class="performance__thumbnail" aria-hidden="true">
+                                                        {performance.thumbnailUrl && (
+                                                            <img src={performance.thumbnailUrl} width="320" height="180" loading="lazy" decoding="async" alt="" />
+                                                        )}
+                                                        <svg class="performance__play" viewBox="0 0 24 24" width="24" height="24" fill="none">
+                                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+                                                            <path d="m10 8 6 4-6 4V8Z" fill="currentColor" />
+                                                        </svg>
+                                                    </span>
+                                                    <span class="performance__info">
+                                                        <span class="performance__title">{performance.title}</span>
+                                                        {performance.duration && <span class="performance__duration">{performance.duration}</span>}
+                                                    </span>
+                                                    <span class="performance__arrow" aria-hidden="true">↗</span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                ) : (
+                                    <p class="performances__empty">Individual performances aren’t available right now. <a href={show.watchUrl} target="_blank" rel="noopener">Watch the playlist ↗</a></p>
+                                )}
+                            </section>
                         </article>
                     </li>
                 ))}
@@ -124,21 +145,19 @@ const shows = await getArchivedShows()
 
 <style>
     main {
-        --timeline-marker-size: clamp(2.75rem, 5vw, 4.5rem);
-        --timeline-offset: calc(var(--timeline-marker-size) + var(--space-page));
+        --timeline-marker-size: clamp(2.75rem, 5vw, 5rem);
+        --timeline-offset: calc(var(--timeline-marker-size) + clamp(1rem, 1.5vw, 1.5rem));
+        --archive-muted: #929292;
+        --archive-rule: #2b2b2b;
         inline-size: 100%;
         min-block-size: 100dvh;
-        max-inline-size: 72rem;
+        max-inline-size: 100rem;
         margin-inline: auto;
-        padding-inline: var(--space-page);
-        padding-block: var(--space-intro-start) calc(var(--space-intro-start) + var(--space-page));
+        padding: var(--space-intro-start) clamp(1rem, 4vw, 4rem) 6rem;
     }
 
     .site-nav {
-        position: absolute;
-        display: flex;
-        inset-block-start: var(--space-page);
-        inset-inline-start: var(--space-page);
+        margin-block-end: 3rem;
     }
 
     .site-nav__link {
@@ -146,8 +165,6 @@ const shows = await getArchivedShows()
         font-size: 0.875rem;
         text-decoration: none;
         text-transform: uppercase;
-        text-underline-offset: 0.4em;
-        transition: color 180ms ease;
     }
 
     .site-nav__link::before {
@@ -155,19 +172,12 @@ const shows = await getArchivedShows()
         margin-inline-end: 0.5em;
     }
 
-    .site-nav__link:hover,
-    .site-nav__link:focus-visible {
+    .site-nav__link:hover {
         color: var(--color-signal-green);
     }
 
-    .site-nav__link:focus-visible {
-        outline: 2.5px solid var(--color-signal-green);
-        outline-offset: 0.5rem;
-    }
-
     .archive-header {
-        max-inline-size: 42rem;
-        margin-block-end: 3rem;
+        margin-block-end: clamp(3rem, 6vw, 6rem);
     }
 
     h1 {
@@ -175,7 +185,6 @@ const shows = await getArchivedShows()
         font-size: var(--type-message);
         line-height: var(--leading-message);
         letter-spacing: var(--tracking-message);
-        overflow-wrap: break-word;
     }
 
     h1 span {
@@ -186,19 +195,18 @@ const shows = await getArchivedShows()
         position: relative;
         display: grid;
         list-style: none;
-        gap: clamp(4rem, 9vw, 8rem);
+        gap: clamp(4rem, 8vw, 8rem);
         margin: 0;
         padding: 0;
     }
 
     .timeline::before {
         position: absolute;
-        inset-block-start: calc(var(--timeline-marker-size) / 2 + 0.15rlh);
-        inset-block-end: 0;
-        inline-size: 2px;
-        content: "";
+        inset-block: calc(var(--timeline-marker-size) / 2) 0;
         inset-inline-start: calc(var(--timeline-marker-size) / 2 - 1px);
-        background: color-mix(in srgb, var(--color-text) 28%, transparent);
+        inline-size: 2px;
+        background: #454545;
+        content: "";
     }
 
     .timeline__item {
@@ -223,111 +231,76 @@ const shows = await getArchivedShows()
         inset-inline-start: 0;
         display: grid;
         place-items: center;
-        border-radius: 999px;
         inline-size: var(--timeline-marker-size);
         block-size: var(--timeline-marker-size);
         border: 2px solid var(--item-accent);
         background: var(--color-canvas);
         color: var(--item-accent);
-        font-weight: 500;
-        font-size: calc(var(--timeline-marker-size) * 0.32);
+        font-size: calc(var(--timeline-marker-size) * 0.3);
+        font-weight: 700;
+        font-synthesis-weight: auto;
         font-variant-numeric: tabular-nums;
-        letter-spacing: 0.04em;
-        line-height: 1.1;
+        line-height: 1;
     }
 
     .timeline__marker-text {
-        display: block;
-        translate: 0 -0.08em;
+        /* Optical correction for Acid Grotesk’s numeral shapes. */
+        translate: 0.01em -0.08em;
     }
 
     .show {
         display: grid;
-        gap: clamp(1.5rem, 3vw, 3rem);
+        grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 19.5rem);
+        grid-template-rows: auto 1fr auto;
+        column-gap: 2rem;
         min-inline-size: 0;
     }
-    .show__media {
-        position: relative;
-        margin: 0;
-        overflow: hidden;
-        background: color-mix(in srgb, var(--color-text) 8%, var(--color-canvas));
-    }
 
-    .show__media::after {
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline: 0;
-        block-size: 0.25rem;
-        background: var(--item-accent);
-        content: "";
-    }
-
-    .show__media img,
-    .show__placeholder {
-        display: block;
-        inline-size: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-    }
-
-    .show__media img {
-        block-size: auto;
-    }
-
-    .show__placeholder {
-        display: grid;
-        place-items: center;
-        color: color-mix(in srgb, var(--color-text) 45%, transparent);
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .show__content {
-        align-self: center;
+    .show__heading {
+        display: flex;
+        align-items: center;
         min-inline-size: 0;
+        min-block-size: var(--timeline-marker-size);
+    }
+
+    .show__heading h2 {
+        translate: 0 -0.06em;
     }
 
     h2 {
         margin: 0;
-        color: var(--color-text);
-        font-size: clamp(1.75rem, 3vw, 2.75rem);
-        line-height: 1;
-        letter-spacing: var(--tracking-message);
-        overflow-wrap: break-word;
-        text-wrap: balance;
-    }
-
-    .show__date {
-        margin: 0.75rem 0 0;
-        color: color-mix(in srgb, var(--color-text) 70%, transparent);
-        font-size: clamp(1.125rem, 2vw, 1.5rem);
-        letter-spacing: 0.04em;
+        scroll-margin-block-start: 3rem;
+        font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
     }
 
     .show__actions {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem 1.5rem;
-        margin-block-start: clamp(1.25rem, 2.5vw, 2rem);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-block-start: 1.25rem;
     }
 
     .show__action {
         display: inline-flex;
         align-items: center;
         gap: 0.5em;
-        padding: 0.75rem 1.25rem 1rem;
-        border: 2.5px solid color-mix(in srgb, currentColor 75%, transparent);
+        padding: 1rem;
+        border: 2px solid var(--archive-rule);
         color: var(--color-text);
-        font-size: 0.875rem;
-        font-weight: 500;
-        line-height: normal;
+        font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+        line-height: 1.25;
         cursor: pointer;
         text-decoration: none;
         text-transform: uppercase;
-        text-underline-offset: 0.4em;
-        transition: color 180ms ease;
+        transition: color 180ms ease, border-color 180ms ease;
     }
 
     .show__watch::after {
@@ -335,17 +308,29 @@ const shows = await getArchivedShows()
     }
 
     .show__action:hover {
+        border-color: var(--item-accent);
         color: var(--item-accent);
     }
 
-    .show__action:focus-visible {
-        color: var(--color-signal-green);
-        outline: 2.5px solid var(--color-signal-green);
-        outline-offset: 0.5rem;
+    .show__cover {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: start;
+        margin: 0;
+        border: 2px solid #141414;
+    }
+
+    .show__cover img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
     }
 
     .download {
         position: relative;
+        max-inline-size: 100%;
     }
 
     .download[open] {
@@ -361,7 +346,11 @@ const shows = await getArchivedShows()
     }
 
     .download__caret {
-        display: inline-block;
+        display: inline-flex;
+    }
+
+    .download[open] .download__caret {
+        rotate: 180deg;
     }
 
     .download__menu {
@@ -369,24 +358,16 @@ const shows = await getArchivedShows()
         z-index: 2;
         inset-block-start: 100%;
         inset-inline-start: 0;
-        min-inline-size: max(100%, 16rem);
+        min-inline-size: max(100%, 15rem);
         margin: 0.5rem 0 0;
         padding: 0;
-        border: 2.5px solid color-mix(in srgb, currentColor 75%, transparent);
+        border: 2px solid var(--archive-rule);
         background: var(--color-canvas);
-        color: var(--color-text);
         list-style: none;
     }
 
-    @media (max-width: 32em) {
-        .download__menu {
-            inset-inline-start: auto;
-            inset-inline-end: 0;
-        }
-    }
-
     .download__menu li + li {
-        border-block-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-block-start: 1px solid var(--archive-rule);
     }
 
     .download__menu a {
@@ -394,12 +375,10 @@ const shows = await getArchivedShows()
         justify-content: space-between;
         align-items: center;
         gap: 1rem;
-        padding-block: 0.75rem;
-        padding-inline: 1rem;
+        padding: 1rem;
         color: var(--color-text);
         font-size: 0.875rem;
         text-decoration: none;
-        transition: color 180ms ease;
         white-space: nowrap;
     }
 
@@ -407,81 +386,226 @@ const shows = await getArchivedShows()
         color: var(--item-accent);
     }
 
-    .download__menu a:focus-visible {
-        color: var(--color-signal-green);
-        outline: 2.5px solid var(--color-signal-green);
-        outline-offset: 0.25rem;
+    .download__hint {
+        color: var(--archive-muted);
     }
 
-    .download__hint {
-        opacity: 0.55;
+    .performances {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+        margin-block-start: 2rem;
+    }
+
+    .performances h3 {
+        margin: 0 0 2rem;
+        color: var(--archive-muted);
+        font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+
+    .performances__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .performances__list li {
+        border-block-start: 2px solid var(--archive-rule);
+    }
+
+    .performance {
+        display: grid;
+        grid-template-columns: 2.5rem 8rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1.5rem;
+        padding-block: 2.5rem;
+        color: var(--color-text);
+        text-decoration: none;
+    }
+
+    .performance__number,
+    .performance__arrow {
+        color: var(--archive-muted);
+        font-size: 1.5rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .performance__thumbnail {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        background: #191919;
+        color: var(--color-text);
+    }
+
+    .performance__thumbnail img {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        opacity: 0.65;
+        transition: opacity 180ms ease;
+    }
+
+    .performance__play {
+        position: relative;
+        filter: drop-shadow(0 1px 4px #000);
+    }
+
+    .performance__info {
+        display: grid;
+        gap: 0.5rem;
+        min-inline-size: 0;
+    }
+
+    .performance__title {
+        font-size: clamp(1.25rem, 2vw, 2rem);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .performance__duration {
+        color: #c4c4c4;
+        font-size: clamp(1rem, 1.75vw, 1.75rem);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+    }
+
+    .performance:hover .performance__title,
+    .performance:hover .performance__arrow {
+        color: var(--item-accent);
+    }
+
+    .performance:hover img {
+        opacity: 1;
+    }
+
+    .performances__empty {
+        margin: 0;
+        padding-block: 2rem;
+        border-block-start: 2px solid var(--archive-rule);
+        color: var(--archive-muted);
+        line-height: 1.5;
+    }
+
+    .performances__empty a {
+        color: var(--color-text);
+        text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+        outline: 2px solid var(--item-accent, var(--color-signal-green));
+        outline-offset: 0.35rem;
     }
 
     .empty-state {
-        display: grid;
-        align-items: start;
-        gap: var(--space-page);
-        grid-template-columns: auto minmax(0, 36rem);
-        padding-block: clamp(2rem, 6vw, 5rem);
-        border-block: 2px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+        padding-block: 2rem;
+        border-block: 2px solid var(--archive-rule);
     }
 
-    .empty-state__signal {
-        margin: 0;
-        inline-size: clamp(2.75rem, 5vw, 4.5rem);
-        block-size: clamp(2.75rem, 5vw, 4.5rem);
-        border: 2px solid var(--color-signal-red);
-        border-radius: 999px;
-    }
-
-    .empty-state h2 {
-        font-size: clamp(1.75rem, 4vw, 3rem);
-    }
-
-    .empty-state p:not(.empty-state__signal) {
-        margin: 1rem 0 0;
-        font-size: 1.125rem;
+    .empty-state p {
         line-height: 1.5;
-        text-wrap: pretty;
     }
 
-    @media (min-width: 40em) {
+    @media (max-width: 48em) {
         .show {
-            grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 1fr);
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto;
+            row-gap: 1.5rem;
+        }
+
+        .show__cover {
+            grid-column: 1;
+            grid-row: 2;
+            inline-size: min(100%, 18rem);
+        }
+
+        .show__actions {
+            grid-row: 3;
+            margin-block-start: 0;
+        }
+
+        .performances {
+            grid-row: 4;
+            margin-block-start: 0.5rem;
+        }
+
+        .performances h3 {
+            margin-block-end: 1rem;
+        }
+
+        .show__action {
+            padding: 0.875rem;
+        }
+
+        .performance {
+            grid-template-columns: 1.5rem clamp(3.5rem, 18vw, 5rem) minmax(0, 1fr) 0.75rem;
+            gap: 0.625rem;
+            padding-block: 1.5rem;
+        }
+
+        .performance__number,
+        .performance__arrow {
+            font-size: 1rem;
+        }
+
+        .performance__title {
+            font-size: 1.125rem;
         }
     }
 
-    @media (max-width: 32em) {
-        .site-nav {
-            position: static;
-            margin-block-end: calc(2 * var(--space-page));
-        }
-
-        .archive-header {
-            margin-block-end: 4rem;
-        }
-
+    @media (max-width: 30em) {
         h1 {
-            font-size: clamp(2.25rem, 10.8vw, 2.75rem);
+            font-size: 2.5rem;
+        }
+
+        .download__menu {
+            min-inline-size: min(15rem, calc(100vw - var(--timeline-offset) - 2rem));
+            max-inline-size: calc(100vw - var(--timeline-offset) - 2rem);
+        }
+
+        .download__menu a {
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-        .show__media img {
-            filter: saturate(0.875);
-            transition: filter 180ms ease;
+    /* Only the narrowest phones need to stack a thumbnail above the artist. */
+    @media (max-width: 20em) {
+        .performance {
+            grid-template-columns: 1.75rem minmax(0, 1fr) auto;
         }
 
-        .timeline__item:hover .show__media img,
-        .timeline__item:focus-within .show__media img {
-            filter: saturate(1.1);
+        .performance__thumbnail {
+            grid-column: 2;
+            grid-row: 1;
+            inline-size: 5rem;
+        }
+
+        .performance__number,
+        .performance__arrow {
+            grid-row: 1 / 3;
+        }
+
+        .performance__arrow {
+            grid-column: 3;
+        }
+
+        .performance__info {
+            grid-column: 2;
+            grid-row: 2;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .site-nav__link,
         .show__action,
-        .download__menu a {
+        .performance__thumbnail img {
             transition: none;
         }
     }
