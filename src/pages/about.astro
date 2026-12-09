@@ -12,7 +12,7 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
 ---
 
 <Layout>
-    <main style={`--about-image-ratio: ${aboutBlur.width / aboutBlur.height}`}>
+    <main>
         <SiteNav />
         <div class="split">
             <img
@@ -231,13 +231,6 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
     }
 
     @media (min-width: 48em) and (max-height: 60em) {
-        main {
-            /* Reserve room if the navigation wraps beside the image. */
-            --space-intro-start: clamp(5rem, 7.5vw, 6rem);
-            /* Keep navigation above the text, beside the full-bleed image. */
-            --site-nav-inset-end: calc(100svh * var(--about-image-ratio) + var(--space-page));
-        }
-
         .split {
             inline-size: 100vw;
             margin-inline: calc(
@@ -266,8 +259,6 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
 
     @media (min-width: 48em) and (max-width: 75em) and (min-height: 48.01em) {
         main {
-            --space-intro-start: clamp(2rem, 7.5vw, 6rem);
-            --site-nav-inset-end: var(--space-page);
             padding-block-end: 0;
             block-size: 100dvh;
             overflow-y: visible;
@@ -307,7 +298,6 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
 
     @media (min-width: 100em) {
         main {
-            --site-nav-inset-end: var(--space-page);
             block-size: auto;
             padding-block-end: calc(var(--space-intro-start) + 2rem);
             overflow-y: visible;

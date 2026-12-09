@@ -29,13 +29,14 @@ const links = [
 <style>
     .site-nav {
         position: absolute;
+        z-index: 1;
         inset-block-start: var(--space-page);
-        inset-inline-end: var(--site-nav-inset-end, var(--space-page));
+        inset-inline-end: var(--space-page);
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
         gap: 0.5rem 1rem;
-        max-inline-size: calc(100vw - var(--site-nav-inset-end, var(--space-page)) - var(--space-page));
+        max-inline-size: calc(100vw - 2 * var(--space-page));
     }
 
     .site-nav__link {
