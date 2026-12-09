@@ -5,6 +5,7 @@ import Countdown from "../components/Countdown.astro";
 import Gallery from "../components/Gallery.astro";
 import {
     nextShowDate,
+    formatNextShowDate,
     SHOW_START_OFFSET_MS,
     SHOW_END_OFFSET_MS,
     NEXT_SHOW_ANCHOR,
@@ -18,12 +19,7 @@ const marqueeColors = ["red", "yellow", "green"];
 
 const now = new Date();
 const showDate = nextShowDate(now, NEXT_SHOW_ANCHOR, cancelledDates);
-const showDateLabel = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "America/Los_Angeles",
-}).format(showDate);
+const showDateLabel = formatNextShowDate(showDate, now);
 const windowStart = showDate.getTime() - SHOW_START_OFFSET_MS;
 const windowEnd = showDate.getTime() + SHOW_END_OFFSET_MS;
 const showVideo = await getShowVideo(windowStart, windowEnd, now.getTime());
@@ -314,7 +310,7 @@ const embedSrc = showVideo
 
 <script>
     import cancelledDates from "../data/cancelled.json";
-    import { nextShowDate } from "../lib/datetime";
+    import { nextShowDate, formatNextShowDate } from "../lib/datetime";
 
     document.addEventListener("astro:page-load", (event) => {
         const main = document.querySelector("main");
@@ -325,17 +321,14 @@ const embedSrc = showVideo
 
         const anchor = main?.dataset.nextShowAnchor;
         if (anchor && showDateLabel && countdown) {
-            const target = nextShowDate(new Date(), anchor, cancelledDates);
+            const now = new Date();
+            const target = nextShowDate(now, anchor, cancelledDates);
+            // The year can change while the upcoming performance stays the same.
+            showDateLabel.textContent = formatNextShowDate(target, now);
             const baked = new Date(
                 countdown.getAttribute("data-date") ?? "",
             ).getTime();
             if (!Number.isNaN(baked) && baked !== target.getTime()) {
-                showDateLabel.textContent = new Intl.DateTimeFormat("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                    timeZone: "America/Los_Angeles",
-                }).format(target);
                 countdown.setAttribute("data-date", target.toISOString());
             }
         }

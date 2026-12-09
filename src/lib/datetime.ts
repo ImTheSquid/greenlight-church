@@ -1,5 +1,3 @@
-import cancelledDates from "../data/cancelled.json"
-
 export const NEXT_SHOW_ANCHOR = "2026-07-31"
 
 const SHOW_WALL_TIME = "21:00:00"
@@ -70,12 +68,21 @@ export function nextShowDate(
 	throw new Error("no future show date within cadence range")
 }
 
-const now = new Date()
-export const showDate = nextShowDate(now, NEXT_SHOW_ANCHOR, cancelledDates)
-
-export const showDateLabel = new Intl.DateTimeFormat("en-US", {
-	month: "long",
-	day: "numeric",
-	year: "numeric",
-	timeZone: "America/Los_Angeles",
-}).format(showDate)
+/** Include the year only when the performance is in a different Pacific year. */
+export function formatNextShowDate(
+	date: Date,
+	now = new Date(),
+	options: { fullMonth?: boolean } = {},
+): string {
+	const year = new Intl.DateTimeFormat("en-US", {
+		year: "numeric",
+		timeZone: SHOW_TIME_ZONE,
+	})
+	const differentYear = year.format(date) !== year.format(now)
+	return new Intl.DateTimeFormat("en-US", {
+		month: differentYear && !options.fullMonth ? "short" : "long",
+		day: "numeric",
+		...(differentYear ? { year: "numeric" as const } : {}),
+		timeZone: SHOW_TIME_ZONE,
+	}).format(date)
+}
