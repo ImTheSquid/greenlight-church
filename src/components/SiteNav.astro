@@ -47,6 +47,11 @@ const links = [
         transition: color 180ms ease;
     }
 
+    .site-nav__link[href="/archive/"] {
+        /* Optical correction for the ABOUT / ARCHIVE letter shapes. */
+        margin-inline-start: -0.08em;
+    }
+
     .site-nav__link:hover {
         color: var(--color-signal-yellow);
     }
