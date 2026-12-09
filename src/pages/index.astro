@@ -18,8 +18,9 @@ const marqueeColors = ["red", "yellow", "green"];
 const now = new Date();
 const showDate = nextShowDate(now, NEXT_SHOW_ANCHOR, cancelledDates);
 const showDateLabel = new Intl.DateTimeFormat("en-US", {
-    month: "long",
+    month: "short",
     day: "numeric",
+    year: "numeric",
     timeZone: "America/Los_Angeles",
 }).format(showDate);
 const windowStart = showDate.getTime() - SHOW_START_OFFSET_MS;
@@ -188,6 +189,10 @@ const embedSrc = showVideo
     .intro-copy strong {
         white-space: nowrap;
         font-weight: inherit;
+    }
+
+    .intro-copy strong.red {
+        white-space: normal;
     }
 
     @media (max-width: 32em) {
@@ -369,8 +374,9 @@ const embedSrc = showVideo
             ).getTime();
             if (!Number.isNaN(baked) && baked !== target.getTime()) {
                 showDateLabel.textContent = new Intl.DateTimeFormat("en-US", {
-                    month: "long",
+                    month: "short",
                     day: "numeric",
+                    year: "numeric",
                     timeZone: "America/Los_Angeles",
                 }).format(target);
                 countdown.setAttribute("data-date", target.toISOString());
