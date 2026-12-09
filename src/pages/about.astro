@@ -232,6 +232,8 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
 
     @media (min-width: 48em) and (max-height: 60em) {
         main {
+            /* Reserve room if the navigation wraps beside the image. */
+            --space-intro-start: clamp(5rem, 7.5vw, 6rem);
             /* Keep navigation above the text, beside the full-bleed image. */
             --site-nav-inset-end: calc(100svh * var(--about-image-ratio) + var(--space-page));
         }
@@ -264,6 +266,7 @@ const showDateLabel = formatNextShowDate(showDate, now, { fullMonth: true })
 
     @media (min-width: 48em) and (max-width: 75em) and (min-height: 48.01em) {
         main {
+            --space-intro-start: clamp(2rem, 7.5vw, 6rem);
             --site-nav-inset-end: var(--space-page);
             padding-block-end: 0;
             block-size: 100dvh;
