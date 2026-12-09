@@ -1,4 +1,5 @@
 ---
+import SiteNav from "../components/SiteNav.astro";
 import Layout from "../layouts/Layout.astro";
 import Countdown from "../components/Countdown.astro";
 import Gallery from "../components/Gallery.astro";
@@ -33,14 +34,7 @@ const embedSrc = showVideo
 
 <Layout>
     <main data-next-show-anchor={NEXT_SHOW_ANCHOR}>
-        <nav class="site-nav" aria-label="Site">
-            <a class="site-nav__link" href="/about/">
-                About
-            </a>
-            <a class="site-nav__link" href="/archive/">
-                Archive
-            </a>
-        </nav>
+        <SiteNav animate />
 
         {embedSrc && <iframe
             width="560"
@@ -123,40 +117,6 @@ const embedSrc = showVideo
         gap: var(--space-page);
     }
 
-    .site-nav {
-        position: absolute;
-        inset-block-start: var(--space-page);
-        inset-inline-end: var(--space-page);
-        display: flex;
-        justify-content: flex-end;
-        gap: 1rem;
-    }
-
-    @media (max-width: 32em) {
-        .site-nav {
-            position: static;
-        }
-    }
-
-    .site-nav__link {
-        color: var(--color-text);
-        transition: color 180ms ease;
-        font-size: 0.875rem;
-        text-decoration: none;
-        text-transform: uppercase;
-        text-underline-offset: 0.4em;
-    }
-
-    .site-nav__link:hover {
-        color: var(--color-signal-green);
-    }
-
-    .site-nav__link:focus-visible {
-        color: var(--color-signal-green);
-        outline: 2.5px solid var(--color-signal-green);
-        outline-offset: 0.5rem;
-    }
-
     iframe {
         width: 100%;
         height: auto;
@@ -209,8 +169,7 @@ const embedSrc = showVideo
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .archives-link,
-        .site-nav {
+        .archives-link {
             animation: 500ms cubic-bezier(0.22, 1, 0.36, 1) both fade-in;
             animation-delay: calc(5 * 180ms);
         }
@@ -220,8 +179,7 @@ const embedSrc = showVideo
         transform: none;
     }
 
-    html[data-internal-nav] .archives-link,
-    html[data-internal-nav] .site-nav {
+    html[data-internal-nav] .archives-link {
         animation: none;
     }
 
@@ -340,8 +298,7 @@ const embedSrc = showVideo
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .archives-link__anchor,
-        .site-nav__link {
+        .archives-link__anchor {
             transition: none;
         }
 
