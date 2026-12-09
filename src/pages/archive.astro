@@ -50,13 +50,13 @@ const shows = await getArchivedShows()
                                     target="_blank"
                                     rel="noopener"
                                 >
-                                    Watch all
+                                    Watch
                                 </a>
                                 <details class="download">
                                     <summary
                                         class="show__action download__trigger"
                                     >
-                                        Download album
+                                        Download
                                         <span
                                             class="download__caret"
                                             aria-hidden="true"
@@ -257,11 +257,12 @@ const shows = await getArchivedShows()
     }
 
     .show__actions {
+        position: relative;
         grid-column: 1;
         grid-row: 2;
         align-self: start;
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
         align-items: flex-start;
         gap: 1rem;
         margin-block-start: 1.25rem;
@@ -269,6 +270,7 @@ const shows = await getArchivedShows()
 
     .show__action {
         display: inline-flex;
+        flex-shrink: 0;
         align-items: center;
         gap: 0.5em;
         padding: 1rem;
@@ -279,6 +281,7 @@ const shows = await getArchivedShows()
         cursor: pointer;
         text-decoration: none;
         text-transform: uppercase;
+        white-space: nowrap;
         transition: color 180ms ease, border-color 180ms ease;
     }
 
@@ -308,7 +311,7 @@ const shows = await getArchivedShows()
     }
 
     .download {
-        position: relative;
+        flex: 0 0 auto;
         max-inline-size: 100%;
     }
 
@@ -337,7 +340,7 @@ const shows = await getArchivedShows()
         z-index: 2;
         inset-block-start: 100%;
         inset-inline-start: 0;
-        min-inline-size: max(100%, 15rem);
+        inline-size: min(15rem, 100%);
         margin: 0.5rem 0 0;
         padding: 0;
         border: 2px solid var(--archive-rule);
@@ -372,7 +375,7 @@ const shows = await getArchivedShows()
     .performances {
         grid-column: 1 / -1;
         min-inline-size: 0;
-        margin-block-start: 2rem;
+        margin-block-start: 1rem;
     }
 
     .performances h3 {
@@ -542,11 +545,6 @@ const shows = await getArchivedShows()
     @media (max-width: 30em) {
         h1 {
             font-size: 2.5rem;
-        }
-
-        .download__menu {
-            min-inline-size: min(15rem, calc(100vw - var(--timeline-offset) - 2rem));
-            max-inline-size: calc(100vw - var(--timeline-offset) - 2rem);
         }
 
         .download__menu a {
