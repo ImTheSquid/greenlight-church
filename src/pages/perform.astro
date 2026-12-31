@@ -1,0 +1,99 @@
+---
+import SplitPageLayout from "../layouts/SplitPageLayout.astro"
+import AboutNumber from "../components/AboutNumber.astro"
+import performImage from "../assets/perform/performance.jpg"
+---
+
+<SplitPageLayout
+    image={performImage}
+    imageAlt="A performer holding a microphone beside a DJ setup."
+>
+    <Fragment slot="title">
+        Perform at <strong class="green">Green&nbsp;Light</strong>
+    </Fragment>
+    <p>
+      If you are a musician looking to experiment with ideas, debut new material, practice for upcoming gigs, or play your first gig, we would love to invite you to perform.
+    </p>
+    <p>
+      Green Light has three guiding principles for performers:
+    </p>
+    <h2 class="green">
+      <AboutNumber number={1} color="green" /> SHOW UP
+    </h2>
+    <p>
+      Green Light runs every two weeks; there's always an opportunity to perform around the corner. If you're craving to get creative reps in, this is the time to show up. In return, your friends will also show up and make it worth it for you.
+    </p>
+    <h2 class="yellow">
+      <AboutNumber number={2} color="yellow" /> PLAY ANYTHING
+    </h2>
+    <p>
+      The audience is here for you & the floor is yours. Do
+      whatever you want: try new things & experiment, or just
+      do whatever makes you feel good; the audience does not
+      expect anything else. Every
+      performance sounds great when your friend is the
+      performer :)
+    </p>
+    <h2 class="red">
+      <AboutNumber number={3} color="red" /> GET A URL
+    </h2>
+    <p>
+      Every performance is livestreamed & archived on the internet. This gives you a URL to your performance that you can share with the world or look back on later for yourself. You can also ignore the URL; chances are nobody else will watch it either. Whatever path you choose, it's yours forever.
+    </p>
+    <h1 class="green">What Green Light is like</h1>
+    <p>
+      A typical Green Light consists of 4 or 5 performers playing distinct styles of music for 30 minutes to 1 hour each.
+    </p>
+    <p>
+      There are two audiences. The IRL audience is selected entirely by performers, who each invite ~5 of their friends, for a total of 20-30 people; the online audience consists of anyone who finds the livestream, typically friends of performers who live elsewhere.
+    </p>
+    <p>
+      The Green Light apartment is shoes-off and consists of two rooms: the living room, where the show happens; and the kitchen, for breaks and drinks. The two rooms are independent and fairly sound-isolated. The IRL show feels like a small house party of friends and friends of friends.
+    </p>
+    <p>
+      The kitchen bar serves 3 drinks: Red (Shirley Temple), Yellow (Limoncello Spritz), and Green (Midori Sour). Sometimes we have snacks too.
+    </p>
+    <p>
+      The living room is illuminated entirely by a traffic light which strobes to the BPM during DJ sets and is constant or manually controlled during other performances. The volume of performances almost never exceeds 85dB. We coordinate sound and lighting with you before your performance.
+    </p>
+    <p>
+      In addition to the livestream, all performances are recorded with lossless audio. After Green Light ends, we upload all performances as YouTube videos and a live album on this website, then send you the recording of yours.
+    </p>
+    <h1 class="green">Gear</h1>
+    <p>The Green Light apartment currently has the following gear:</p>
+    <ul>
+      <li>2x CDJ-3000</li>
+      <li>2x CDJ-2000NXS2</li>
+      <li>2x DJM 900NXS2</li>
+      <li>Microphone & sound system</li>
+    </ul>
+    <p>You are welcome to bring your own equipment, just please let us know what you're bringing and arrive early for sound check!</p>
+    <h1 class="green">FAQ</h1>
+    <h2 class="yellow">How many people can I invite?</h2>
+    <p>5 is the ideal number of friends to bring. It's okay to bring fewer or none. Don't bring more than 10.</p>
+    <h2 class="yellow">What if none of my friends are available?</h2>
+    <p>Matthew and Jack will be your biggest fans instead.</p>
+    <h2 class="yellow">How loud can I be?</h2>
+    <p>In most cases, we don't exceed 85dB.</p>
+    <p>If you're DJing or otherwise playing music out of the speakers, we will handle the volume. If you have analog instruments that are loud, like drums, you'll be fine, we'll just make sure you play on the earlier side.</p>
+    <p>The Green Light apartment is well–sound-isolated, we just need to be mindful of low frequencies. We typically lower the subwoofer after midnight.</p>
+    <h2 class="yellow">What happens with the recording of my performance?</h2>
+    <p>We upload it to this website's <span><a href="/archive">archive page</a></span> as part of the night's live album. We don't upload it anywhere else.</p>
+    <p>Once we send you your recording, it's yours forever. You can choose to upload it somewhere, or not. We don't expect any acknowledgements on your uploads.</p>
+    <h2 class="yellow">Can I opt out of being livestreamed or recorded?</h2>
+    <p>No. Green Light is as much a live radio series as it is an in-person concert; streaming & archiving performances is a core tenet. Expect a video recording of your performance to end up on YouTube and an audio recording on this website's <span><a href="/archive">archive page</a></span>.</p>
+    <h1 class="green">Ready to perform?</h1>
+    <p>Email         <span>
+        <a
+            href="mailto:info@greenlight.church"
+        >
+             info@greenlight.church
+        </a>
+    </span> or <span>
+        <a
+            href="https://www.instagram.com/greenlight.church/"
+        >
+             DM us on Instagram
+        </a>
+    </span> to find a time.</p>
+</SplitPageLayout>
