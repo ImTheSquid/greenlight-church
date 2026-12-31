@@ -9,6 +9,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const links = [
     { href: "/", label: "Home" },
     { href: "/about/", label: "About" },
+    { href: "/perform/", label: "Perform" },
     { href: "/archive/", label: "Archive" },
 ];
 ---
@@ -67,7 +68,7 @@ const links = [
         outline-offset: 0.5rem;
     }
 
-    @media (max-width: 32em) {
+    @media (max-width: 40em) {
         .site-nav {
             position: static;
             max-inline-size: none;

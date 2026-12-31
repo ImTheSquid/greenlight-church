@@ -1,0 +1,340 @@
+---
+import type { ImageMetadata } from "astro"
+import SiteNav from "../components/SiteNav.astro"
+import Layout from "./Layout.astro"
+
+interface Props {
+    image: ImageMetadata
+    imageAlt?: string
+    uppercaseHeadings?: boolean
+}
+
+const { image, imageAlt = "", uppercaseHeadings = false } = Astro.props
+---
+
+<Layout>
+    <main>
+        <SiteNav />
+        <div class="split">
+            <img
+                class="split__image"
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                alt={imageAlt}
+            />
+            <div class="split__content">
+                <h1><slot name="title" /></h1>
+                <div class:list={["prose", { "prose--uppercase": uppercaseHeadings }]}>
+                    <slot />
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>
+
+<style>
+    main {
+        --space-split-start: var(--space-intro-start);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-page);
+        inline-size: 100%;
+        min-block-size: 100dvh;
+        max-inline-size: 72rem;
+        margin-inline: auto;
+        padding-block: var(--space-split-start)
+            calc(var(--space-intro-start) + 2rem);
+        padding-inline: var(--space-page);
+    }
+
+    .prose :global(p) {
+        margin: 0;
+        color: var(--color-text);
+        font-size: var(--prose-font-size);
+        line-height: 1.55;
+        letter-spacing: normal;
+        text-wrap: pretty;
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+        margin-block: 0;
+        padding-inline-start: 1.5em;
+        font-size: var(--prose-font-size);
+        line-height: 1.55;
+    }
+
+    .prose :global(ul > li::marker) {
+        color: var(--color-signal-green);
+    }
+
+    .prose :global(h1) {
+        margin-block: 1.5rem 0.5rem;
+    }
+
+    .prose--uppercase :global(h1),
+    .prose--uppercase :global(h2) {
+        text-transform: uppercase;
+    }
+
+    .prose :global(h2) {
+        margin: 0.75rem 0 0 0;
+        display: flex;
+        align-items: center;
+        gap: clamp(0.6rem, 1vw, 0.85rem);
+        font-size: clamp(1.375rem, 2vw, 1.75rem);
+        overflow-wrap: break-word;
+    }
+
+    .prose :global(hr) {
+        border: 0;
+        margin-inline: 0;
+        inline-size: 40%;
+        block-size: 2px;
+        background: var(--color-signal-green);
+        margin: 0 auto;
+        margin-block: 1rem;
+    }
+
+    .split {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .split__content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-page);
+        scrollbar-color: var(--color-signal-red) transparent;
+    }
+
+    .split__image {
+        inline-size: calc(100% + 2 * var(--space-page));
+        margin-inline: calc(-1 * var(--space-page));
+        block-size: auto;
+        order: 1;
+    }
+
+    @media (width > 40em) {
+        main {
+            block-size: 100svh;
+            padding-block-end: 0;
+            overflow-y: clip;
+        }
+
+        .split {
+            flex-direction: row;
+            align-items: flex-start;
+            inline-size: auto;
+            margin-inline: 0;
+        }
+
+        .split__content {
+            flex: 1 1 auto;
+            max-inline-size: 42rem;
+            block-size: calc(100svh - var(--space-split-start));
+            overflow-y: auto;
+            padding-block-end: 3rem;
+            padding-inline-end: clamp(2rem, 3vw, 3rem);
+        }
+
+        .split__image {
+            flex: 0 0 auto;
+            inline-size: min(40%, 30rem);
+            margin-inline: 0;
+            block-size: auto;
+        }
+    }
+
+    @media (min-width: 48em) and (max-height: 60em) {
+        main {
+            --space-split-start: 0px;
+        }
+
+        .split {
+            inline-size: 100vw;
+            margin-inline: calc(
+                -1 * (var(--space-page) + (100vw - min(72rem, 100vw)) / 2)
+            );
+        }
+
+        .split__content {
+            max-inline-size: none;
+            padding-block-start: var(--space-intro-start);
+            padding-inline-start: var(--space-page);
+            padding-inline-end: clamp(2rem, 4vw, 4rem);
+        }
+
+        .split__image {
+            margin-block-start: calc(-1 * var(--space-split-start));
+            inline-size: auto;
+            block-size: 100svh;
+        }
+
+        .prose :global(.principle-heading + p),
+        .prose :global(.principle-heading + p + p),
+        .prose :global(.principle-heading + p + p + p) {
+            margin-left: 3rem;
+        }
+    }
+
+    @media (min-width: 48em) and (max-width: 75em) and (min-height: 48.01em) {
+        main {
+            --space-split-start: var(--space-intro-start);
+            padding-block-end: 0;
+            block-size: 100dvh;
+            overflow-y: visible;
+        }
+
+        .split {
+            flex-direction: column;
+            inline-size: 100vw;
+            margin-inline: calc(
+                -1 * (var(--space-page) + (100vw - min(72rem, 100vw)) / 2)
+            );
+            flex: 1 1 auto;
+            min-block-size: 0;
+            gap: 2rem;
+        }
+
+        .split__content {
+            max-inline-size: 42rem;
+            padding-inline: var(--space-page);
+            padding-block-start: 0;
+            block-size: auto;
+            overflow-y: visible;
+            padding-block-end: 0;
+        }
+
+        .split__image {
+            position: static;
+            inset-block-start: auto;
+            inset-inline-end: auto;
+            margin-block-start: 0;
+            flex: 0 0 auto;
+            inline-size: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            block-size: 500px;
+        }
+    }
+
+    @media (min-width: 100em) {
+        main {
+            --space-split-start: 0px;
+            block-size: auto;
+            padding-block-end: calc(var(--space-intro-start) + 2rem);
+            overflow-y: visible;
+        }
+
+        .split {
+            display: block;
+            inline-size: auto;
+            margin-inline: 0;
+        }
+
+        .split__content {
+            display: block;
+            block-size: auto;
+            overflow-y: visible;
+            padding-block-start: var(--space-intro-start);
+            padding-block-end: 0;
+            padding-inline-start: 0;
+            max-inline-size: none;
+        }
+
+        .split__content .prose {
+            --prose-font-size: 1.25rem;
+            display: block;
+            margin-block-start: var(--space-page);
+        }
+
+        .split__content .prose :global(p + p) {
+            margin-block-start: clamp(1rem, 1.5vw, 1.5rem);
+        }
+
+        .split__image {
+            float: right;
+            margin-block-start: var(--space-intro-start);
+            margin-block-end: clamp(1rem, 1.5vw, 1.5rem);
+            margin-inline: clamp(2rem, 3vw, 3rem) 0;
+            inline-size: min(40%, 30rem);
+            block-size: auto;
+        }
+
+        .prose :global(h2) {
+          margin: 1.75rem 0 1rem 0;
+        }
+
+        .prose :global(hr) {
+          margin-block: 2.5rem;
+        }
+    }
+
+    h1 {
+        margin: 0;
+        font-size: var(--type-message);
+        line-height: var(--leading-message);
+        letter-spacing: var(--tracking-message);
+        overflow-wrap: break-word;
+    }
+
+    h1 :global(strong) {
+        font-weight: inherit;
+    }
+
+    @media (min-width: 75em) {
+        h1 {
+            font-size: min(var(--type-message), 3.5rem);
+        }
+    }
+
+    .prose {
+        --prose-font-size: 1.175rem;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1rem, 1.5vw, 1.5rem);
+    }
+
+    @media (max-width: 40em) {
+        .split {
+            gap: calc(3 * var(--space-page));
+        }
+
+        .prose {
+            margin-top: 1rem;
+        }
+
+        main {
+            padding-block-end: 0;
+        }
+    }
+
+    .prose :global(a) {
+        color: var(--link-color, var(--color-signal-green));
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
+        transition: color 180ms ease;
+    }
+
+    .prose :global(a:hover) {
+        color: var(--link-hover, var(--color-signal-yellow));
+    }
+
+    .prose :global(a:focus-visible) {
+        color: var(--link-hover, var(--color-signal-yellow));
+        outline: 2.5px solid var(--link-hover, var(--color-signal-yellow));
+        outline-offset: 0.5rem;
+    }
+
+    .prose :global(.link-yellow) {
+        --link-color: var(--color-signal-yellow);
+        --link-hover: var(--color-signal-green);
+    }
+
+    .prose :global(.link-red) {
+        --link-color: var(--color-signal-red);
+        --link-hover: var(--color-signal-green);
+    }
+</style>
