@@ -1,350 +1,347 @@
 ---
-import SiteNav from "../components/SiteNav.astro";
-import Layout from "../layouts/Layout.astro";
-import Countdown from "../components/Countdown.astro";
-import Gallery from "../components/Gallery.astro";
+import SiteNav from "../components/SiteNav.astro"
+import Layout from "../layouts/Layout.astro"
+import Countdown from "../components/Countdown.astro"
+import Gallery from "../components/Gallery.astro"
 import {
-    nextShowDate,
-    formatNextShowDate,
-    SHOW_START_OFFSET_MS,
-    SHOW_END_OFFSET_MS,
-    NEXT_SHOW_ANCHOR,
-} from "../lib/datetime";
-import { getShowVideo } from "../lib/youtube";
-import cancelledDates from "../data/cancelled.json";
+	nextShowDate,
+	formatNextShowDate,
+	SHOW_START_OFFSET_MS,
+	SHOW_END_OFFSET_MS,
+	NEXT_SHOW_ANCHOR,
+} from "../lib/datetime"
+import { getShowVideo } from "../lib/youtube"
+import cancelledDates from "../data/cancelled.json"
 
-export const prerender = false;
+export const prerender = false
 
-const marqueeColors = ["red", "yellow", "green"];
+const marqueeColors = ["red", "yellow", "green"]
 
-const now = new Date();
-const showDate = nextShowDate(now, NEXT_SHOW_ANCHOR, cancelledDates);
-const showDateLabel = formatNextShowDate(showDate, now);
-const windowStart = showDate.getTime() - SHOW_START_OFFSET_MS;
-const windowEnd = showDate.getTime() + SHOW_END_OFFSET_MS;
-const showVideo = await getShowVideo(windowStart, windowEnd, now.getTime());
+const now = new Date()
+const showDate = nextShowDate(now, NEXT_SHOW_ANCHOR, cancelledDates)
+const showDateLabel = formatNextShowDate(showDate, now)
+const windowStart = showDate.getTime() - SHOW_START_OFFSET_MS
+const windowEnd = showDate.getTime() + SHOW_END_OFFSET_MS
+const showVideo = await getShowVideo(windowStart, windowEnd, now.getTime())
 const embedSrc = showVideo
-    ? `https://www.youtube.com/embed/${showVideo.videoId}`
-    : null;
+	? `https://www.youtube.com/embed/${showVideo.videoId}`
+	: null
 ---
 
 <Layout>
-    <main data-next-show-anchor={NEXT_SHOW_ANCHOR}>
-        <SiteNav animate />
+	<main data-next-show-anchor={NEXT_SHOW_ANCHOR}>
+		<SiteNav animate />
 
-        {embedSrc && <iframe
-            width="560"
-            height="315"
-            src={embedSrc}
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-        >
-        </iframe>}
+		{embedSrc && (
+			<iframe
+				width="560"
+				height="315"
+				src={embedSrc}
+				title="YouTube video player"
+				frameborder="0"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allowfullscreen
+			></iframe>
+		)}
 
-        <p class="intro-copy">
-            <span class="intro-line" style="--line-index: 0">
-                <span class="intro-line__text">
-                    <strong class="green">Green Light</strong> is a multi-genre
-                    radio
-                </span>
-            </span>
-            <span class="intro-line" style="--line-index: 1">
-                <span class="intro-line__text">
-                    series based in <strong class="yellow">San Francisco</strong>,
-                </span>
-            </span>
-            <span class="intro-line" style="--line-index: 2">
-                <span class="intro-line__text">
-                    streaming every other Friday:
-                </span>
-            </span>
-            <span class="intro-line" style="--line-index: 3">
-                <span class="intro-line__text">
-                    next at 9PM PT on{" "}
-                    <strong class="red">{showDateLabel}</strong>.
-                </span>
-            </span>
-        </p>
+		<p class="intro-copy">
+			<span class="intro-line" style="--line-index: 0;">
+				<span class="intro-line__text">
+					<strong class="green">Green Light</strong>
+					{" "}
+					is a multi-genre radio
+				</span>
+			</span>
+			<span class="intro-line" style="--line-index: 1;">
+				<span class="intro-line__text">
+					series based in{" "}
+					<strong class="yellow">San Francisco</strong>
+					,
+				</span>
+			</span>
+			<span class="intro-line" style="--line-index: 2;">
+				<span class="intro-line__text">streaming every other Friday:</span>
+			</span>
+			<span class="intro-line" style="--line-index: 3;">
+				<span class="intro-line__text">
+					next at 9PM PT on{" "}
+					<strong class="red">{showDateLabel}</strong>
+					.
+				</span>
+			</span>
+		</p>
 
-        <p class="archives-link">
-            <a
-                class="archives-link__anchor"
-                href="https://www.youtube.com/@GreenLightDotChurch"
-                target="_blank"
-            >
-                Watch on YouTube
-            </a>
-        </p>
+		<p class="archives-link">
+			<a
+				class="archives-link__anchor"
+				href="https://www.youtube.com/@GreenLightDotChurch"
+				target="_blank"
+			>
+				Watch on YouTube
+			</a>
+		</p>
 
-        <Gallery />
+		<Gallery />
 
-        {!showVideo && <Countdown date={showDate.toISOString()} />}
-    </main>
+		{!showVideo && <Countdown date={showDate.toISOString()} />}
+	</main>
 
-    <aside class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-            {Array.from({ length: 2 }, () => (
-                <div class="marquee__sequence">
-                    {Array.from({ length: 3 }, () =>
-                        marqueeColors.map((color) => (
-                            <span class={`marquee__label ${color}`}>
-                                PLAY ANYTHING
-                            </span>
-                        )),
-                    )}
-                </div>
-            ))}
-        </div>
-    </aside>
+	<aside class="marquee" aria-hidden="true">
+		<div class="marquee__track">
+			{Array.from({ length: 2 }, () => (
+				<div class="marquee__sequence">
+					{Array.from({ length: 3 }, () =>
+						marqueeColors.map((color) => (
+							<span class={`marquee__label ${color}`}>PLAY ANYTHING</span>
+						)),
+					)}
+				</div>
+			))}
+		</div>
+	</aside>
 </Layout>
 
 <style>
-    main {
-        min-block-size: 100dvh;
-        padding-block: var(--space-intro-start)
-            calc(var(--marquee-block-size) + var(--space-intro-start));
-        padding-inline: var(--space-page);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-page);
-    }
+main {
+	min-block-size: 100dvh;
+	padding-block: var(--space-intro-start)
+		calc(var(--marquee-block-size) + var(--space-intro-start));
+	padding-inline: var(--space-page);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-page);
+}
 
-    iframe {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        margin-block-start: calc(var(--space-page) * 2);
-        margin-block-end: calc(var(--space-page) * 3);
-    }
+iframe {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	margin-block-start: calc(var(--space-page) * 2);
+	margin-block-end: calc(var(--space-page) * 3);
+}
 
-    main:has(iframe) + .marquee {
-        display: none;
-    }
+main:has(iframe) + .marquee {
+	display: none;
+}
 
-    .intro-copy {
-        max-inline-size: 24ch;
-        margin: 0;
-        font-size: var(--type-message);
-        font-weight: 500;
-        line-height: var(--leading-message);
-        letter-spacing: var(--tracking-message);
-        overflow-wrap: break-word;
-        font-feature-settings:
-            "dlig" on,
-            "ss02" on,
-            "ss05" on,
-            "ss06" on,
-            "ss08" on,
-            "ss09" on;
-    }
+.intro-copy {
+	max-inline-size: 24ch;
+	margin: 0;
+	font-size: var(--type-message);
+	font-weight: 500;
+	line-height: var(--leading-message);
+	letter-spacing: var(--tracking-message);
+	overflow-wrap: break-word;
+	font-feature-settings:
+		"dlig" on,
+		"ss02" on,
+		"ss05" on,
+		"ss06" on,
+		"ss08" on,
+		"ss09" on;
+}
 
-    .intro-copy strong {
-        white-space: nowrap;
-        font-weight: inherit;
-    }
+.intro-copy strong {
+	white-space: nowrap;
+	font-weight: inherit;
+}
 
-    .intro-copy strong.red {
-        white-space: normal;
-    }
+.intro-copy strong.red {
+	white-space: normal;
+}
 
-    @media (max-width: 32em) {
-        .intro-copy {
-            line-height: 1.12;
-        }
-    }
+@media (max-width: 32em) {
+	.intro-copy {
+		line-height: 1.12;
+	}
+}
 
-    .archives-link {
-        display: block;
-        margin: max(2.5rem, var(--space-page)) 0;
-        font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-        text-transform: uppercase;
-    }
+.archives-link {
+	display: block;
+	margin: max(2.5rem, var(--space-page)) 0;
+	font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+	text-transform: uppercase;
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-        .archives-link {
-            animation: 500ms cubic-bezier(0.22, 1, 0.36, 1) both fade-in;
-            animation-delay: calc(5 * 180ms);
-        }
-    }
+@media (prefers-reduced-motion: no-preference) {
+	.archives-link {
+		animation: 500ms cubic-bezier(0.22, 1, 0.36, 1) both fade-in;
+		animation-delay: calc(5 * 180ms);
+	}
+}
 
-    html[data-internal-nav] .intro-line__text {
-        transform: none;
-    }
+html[data-internal-nav] .intro-line__text {
+	transform: none;
+}
 
-    html[data-internal-nav] .archives-link {
-        animation: none;
-    }
+html[data-internal-nav] .archives-link {
+	animation: none;
+}
 
-    @keyframes fade-in {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
 
-    .archives-link__anchor {
-        color: var(--color-text);
-        font-weight: 500;
-        text-underline-offset: 0.4em;
-        text-decoration: none;
-        padding: 0.75rem 1.25rem 1rem;
-        border: 2.5px solid color-mix(in srgb, currentColor 75%, transparent);
-        transition: color 180ms ease;
+.archives-link__anchor {
+	color: var(--color-text);
+	font-weight: 500;
+	text-underline-offset: 0.4em;
+	text-decoration: none;
+	padding: 0.75rem 1.25rem 1rem;
+	border: 2.5px solid color-mix(in srgb, currentColor 75%, transparent);
+	transition: color 180ms ease;
 
-        &::after {
-            content: "→";
-            margin-inline-start: 0.5em;
-        }
-    }
+	&::after {
+		content: "→";
+		margin-inline-start: 0.5em;
+	}
+}
 
-    .archives-link__anchor:hover {
-        color: var(--color-signal-red);
-    }
+.archives-link__anchor:hover {
+	color: var(--color-signal-red);
+}
 
-    .archives-link__anchor:focus-visible {
-        outline: 2.5px solid var(--color-signal-green);
-        color: var(--color-signal-green);
-        outline-offset: 0.5rem;
-    }
+.archives-link__anchor:focus-visible {
+	outline: 2.5px solid var(--color-signal-green);
+	color: var(--color-signal-green);
+	outline-offset: 0.5rem;
+}
 
-    .intro-line {
-        display: block;
-        overflow: hidden;
-        padding-block-end: 0.24em;
-        margin-block-end: -0.24em;
-    }
+.intro-line {
+	display: block;
+	overflow: hidden;
+	padding-block-end: 0.24em;
+	margin-block-end: -0.24em;
+}
 
-    .intro-line__text {
-        display: block;
-    }
+.intro-line__text {
+	display: block;
+}
 
-    @media (prefers-reduced-motion: no-preference) and (not (scripting: none)) {
-        .intro-line__text {
-            transform: translateY(105%);
-        }
+@media (prefers-reduced-motion: no-preference) and (not (scripting: none)) {
+	.intro-line__text {
+		transform: translateY(105%);
+	}
 
-        .intro-copy.is-revealed .intro-line__text {
-            animation: vertical-cut-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1)
-                both;
-            animation-delay: calc(var(--line-index) * 180ms);
-        }
-    }
+	.intro-copy.is-revealed .intro-line__text {
+		animation: vertical-cut-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation-delay: calc(var(--line-index) * 180ms);
+	}
+}
 
-    @keyframes vertical-cut-reveal {
-        from {
-            transform: translateY(105%);
-        }
+@keyframes vertical-cut-reveal {
+	from {
+		transform: translateY(105%);
+	}
 
-        to {
-            transform: translateY(0);
-        }
-    }
+	to {
+		transform: translateY(0);
+	}
+}
 
-    .marquee {
-        position: fixed;
-        inset-block-end: 0;
-        inset-inline: 0;
-        display: flex;
-        block-size: var(--marquee-block-size);
-        align-items: center;
-        overflow: hidden;
-        background: var(--color-canvas);
-        pointer-events: none;
-    }
+.marquee {
+	position: fixed;
+	inset-block-end: 0;
+	inset-inline: 0;
+	display: flex;
+	block-size: var(--marquee-block-size);
+	align-items: center;
+	overflow: hidden;
+	background: var(--color-canvas);
+	pointer-events: none;
+}
 
-    .marquee__track {
-        display: flex;
-        inline-size: max-content;
-        animation: marquee-left var(--duration-marquee) linear infinite;
-    }
+.marquee__track {
+	display: flex;
+	inline-size: max-content;
+	animation: marquee-left var(--duration-marquee) linear infinite;
+}
 
-    .marquee__sequence {
-        display: flex;
-        flex: none;
-        align-items: center;
-        justify-content: space-around;
-        gap: var(--space-marquee-gap);
-        min-inline-size: 100vw;
-        padding-inline-end: var(--space-marquee-gap);
-    }
+.marquee__sequence {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-around;
+	gap: var(--space-marquee-gap);
+	min-inline-size: 100vw;
+	padding-inline-end: var(--space-marquee-gap);
+}
 
-    .marquee__label {
-        flex: none;
-        font-size: var(--type-marquee);
-        font-weight: 500;
-        line-height: var(--leading-marquee);
-        letter-spacing: var(--tracking-marquee);
-        white-space: nowrap;
-    }
+.marquee__label {
+	flex: none;
+	font-size: var(--type-marquee);
+	font-weight: 500;
+	line-height: var(--leading-marquee);
+	letter-spacing: var(--tracking-marquee);
+	white-space: nowrap;
+}
 
-    @keyframes marquee-left {
-        from {
-            transform: translate3d(0, 0, 0);
-        }
+@keyframes marquee-left {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
 
-        to {
-            transform: translate3d(-50%, 0, 0);
-        }
-    }
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
 
-    @media (prefers-reduced-motion: reduce) {
-        .archives-link__anchor {
-            transition: none;
-        }
+@media (prefers-reduced-motion: reduce) {
+	.archives-link__anchor {
+		transition: none;
+	}
 
-        .marquee__track {
-            animation: none;
-        }
+	.marquee__track {
+		animation: none;
+	}
 
-        .marquee__sequence:last-child {
-            display: none;
-        }
-    }
+	.marquee__sequence:last-child {
+		display: none;
+	}
+}
 </style>
 
 <script>
-    import cancelledDates from "../data/cancelled.json";
-    import { nextShowDate, formatNextShowDate } from "../lib/datetime";
+import cancelledDates from "../data/cancelled.json"
+import { nextShowDate, formatNextShowDate } from "../lib/datetime"
 
-    document.addEventListener("astro:page-load", (event) => {
-        const main = document.querySelector("main");
-        const introCopy = document.querySelector(".intro-copy");
-        const archivesLink = document.querySelector(".archives-link");
-        const showDateLabel = document.querySelector(".intro-line strong.red");
-        const countdown = document.querySelector(".countdown");
+document.addEventListener("astro:page-load", (event) => {
+	const main = document.querySelector("main")
+	const introCopy = document.querySelector(".intro-copy")
+	const archivesLink = document.querySelector(".archives-link")
+	const showDateLabel = document.querySelector(".intro-line strong.red")
+	const countdown = document.querySelector(".countdown")
 
-        const anchor = main?.dataset.nextShowAnchor;
-        if (anchor && showDateLabel && countdown) {
-            const now = new Date();
-            const target = nextShowDate(now, anchor, cancelledDates);
-            // The year can change while the upcoming performance stays the same.
-            showDateLabel.textContent = formatNextShowDate(target, now);
-            const baked = new Date(
-                countdown.getAttribute("data-date") ?? "",
-            ).getTime();
-            if (!Number.isNaN(baked) && baked !== target.getTime()) {
-                countdown.setAttribute("data-date", target.toISOString());
-            }
-        }
+	const anchor = main?.dataset.nextShowAnchor
+	if (anchor && showDateLabel && countdown) {
+		const now = new Date()
+		const target = nextShowDate(now, anchor, cancelledDates)
+		// The year can change while the upcoming performance stays the same.
+		showDateLabel.textContent = formatNextShowDate(target, now)
+		const baked = new Date(countdown.getAttribute("data-date") ?? "").getTime()
+		if (!Number.isNaN(baked) && baked !== target.getTime()) {
+			countdown.setAttribute("data-date", target.toISOString())
+		}
+	}
 
-        const isInternalNav =
-            document.documentElement.dataset.internalNav === "true";
+	const isInternalNav = document.documentElement.dataset.internalNav === "true"
 
-        if (
-            introCopy &&
-            archivesLink &&
-            !isInternalNav &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-            requestAnimationFrame(() => {
-                introCopy.classList.add("is-revealed");
-                archivesLink.classList.add("is-revealed");
-            });
-        }
-    });
+	if (
+		introCopy &&
+		archivesLink &&
+		!isInternalNav &&
+		!window.matchMedia("(prefers-reduced-motion: reduce)").matches
+	) {
+		requestAnimationFrame(() => {
+			introCopy.classList.add("is-revealed")
+			archivesLink.classList.add("is-revealed")
+		})
+	}
+})
 </script>

@@ -18,6 +18,8 @@ const skippedTags = new Set([
 // Astro 7 uses JSX whitespace rules. A formatter can move a literal space onto
 // a line break and remove it from the rendered page. Make significant leading
 // and trailing text spaces explicit before letting Biome wrap the markup.
+// Biome then ignores markup whitespace so it cannot turn Astro line breaks
+// into new spaces around inline elements or text.
 export function findCopySpaceEdits(source) {
 	const { ast, diagnostics } = parse(source)
 	if (diagnostics.some((diagnostic) => diagnostic.severity === "error")) {

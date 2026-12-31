@@ -7,625 +7,679 @@ const shows = await getArchivedShows()
 ---
 
 <Layout>
-    <main>
-        <SiteNav spaceBelow />
+	<main>
+		<SiteNav spaceBelow />
 
-        <header class="archive-header">
-            <h1><span class="green">Green Light</span> Archive</h1>
-        </header>
+		<header class="archive-header">
+			<h1>
+				<span class="green">Green Light</span>
+				{" "}
+				Archive
+			</h1>
+		</header>
 
-        {shows.length > 0 ? (
-            <ol class="timeline">
-                {shows.map((show) => (
-                    <li class="timeline__item">
-                        <span class="timeline__marker" aria-hidden="true">
-                            <span class="timeline__marker-text">
-                                {show.number || "GL"}
-                            </span>
-                        </span>
+		{shows.length > 0 ? (
+			<ol class="timeline">
+				{shows.map((show) => (
+					<li class="timeline__item">
+						<span class="timeline__marker" aria-hidden="true">
+							<span class="timeline__marker-text">{show.number || "GL"}</span>
+						</span>
 
-                        <article class="show" aria-labelledby={`show-${show.playlistId}`}>
-                            <div class="show__heading">
-                                <h2
-                                    id={`show-${show.playlistId}`}
-                                    aria-label={show.date ? `${show.title}, ${show.date}` : show.title}
-                                >{show.date || show.title}</h2>
-                            </div>
-                            {show.coverUrl && (
-                                <figure class="show__cover">
-                                    <img
-                                        src={show.coverUrl}
-                                        width="640"
-                                        height="640"
-                                        loading="lazy"
-                                        decoding="async"
-                                        alt={`${show.title} album artwork`}
-                                    />
-                                </figure>
-                            )}
-                            <div class="show__actions">
-                                <a
-                                    class="show__action show__watch"
-                                    href={show.watchUrl}
-                                    target="_blank"
-                                    rel="noopener"
-                                >
-                                    Watch
-                                </a>
-                                <details class="download">
-                                    <summary
-                                        class="show__action download__trigger"
-                                    >
-                                        Download
-                                        <span
-                                            class="download__caret"
-                                            aria-hidden="true"
-                                        >
-                                            <svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="m2 5 6 6 6-6" stroke="currentColor" stroke-width="1.5" /></svg>
-                                        </span>
-                                    </summary>
-                                    <ul class="download__menu">
-                                        <li>
-                                            <a
-                                                href={show.losslessUrl}
-                                            >
-                                                LOSSLESS
-                                                <span
-                                                    class="download__hint"
-                                                >
-                                                    ALAC{show.losslessSize ? ` · ${show.losslessSize}` : ""}
-                                                </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a
-                                                href={show.compressedUrl}
-                                            >
-                                                COMPRESSED
-                                                <span
-                                                    class="download__hint"
-                                                >
-                                                    AAC{show.compressedSize ? ` · ${show.compressedSize}` : ""}
-                                                </span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </details>
-                            </div>
+						<article class="show" aria-labelledby={`show-${show.playlistId}`}>
+							<div class="show__heading">
+								<h2
+									id={`show-${show.playlistId}`}
+									aria-label={
+										show.date ? `${show.title}, ${show.date}` : show.title
+									}
+								>
+									{show.date || show.title}
+								</h2>
+							</div>
+							{show.coverUrl && (
+								<figure class="show__cover">
+									<img
+										src={show.coverUrl}
+										width="640"
+										height="640"
+										loading="lazy"
+										decoding="async"
+										alt={`${show.title} album artwork`}
+									/>
+								</figure>
+							)}
+							<div class="show__actions">
+								<a
+									class="show__action show__watch"
+									href={show.watchUrl}
+									target="_blank"
+									rel="noopener"
+								>
+									Watch
+								</a>
+								<details class="download">
+									<summary class="show__action download__trigger">
+										Download
+										<span class="download__caret" aria-hidden="true">
+											<svg
+												viewBox="0 0 16 16"
+												width="16"
+												height="16"
+												fill="none"
+											>
+												<path
+													d="m2 5 6 6 6-6"
+													stroke="currentColor"
+													stroke-width="1.5"
+												/>
+											</svg>
+										</span>
+									</summary>
+									<ul class="download__menu">
+										<li>
+											<a href={show.losslessUrl}>
+												LOSSLESS
+												<span class="download__hint">
+													ALAC
+													{show.losslessSize ? ` · ${show.losslessSize}` : ""}
+												</span>
+											</a>
+										</li>
+										<li>
+											<a href={show.compressedUrl}>
+												COMPRESSED
+												<span class="download__hint">
+													AAC
+													{show.compressedSize
+														? ` · ${show.compressedSize}`
+														: ""}
+												</span>
+											</a>
+										</li>
+									</ul>
+								</details>
+							</div>
 
-                            <section class="performances" aria-labelledby={`performances-${show.playlistId}`}>
-                                <h3 id={`performances-${show.playlistId}`}>Performances</h3>
-                                {show.performances.length > 0 ? (
-                                    <ol class="performances__list">
-                                        {show.performances.map((performance, index) => (
-                                            <li>
-                                                <a class="performance" href={performance.watchUrl} target="_blank" rel="noopener">
-                                                    <span class="performance__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                                                    <span class="performance__thumbnail" aria-hidden="true">
-                                                        {performance.thumbnailUrl && (
-                                                            <img src={performance.thumbnailUrl} width="320" height="180" loading="lazy" decoding="async" alt="" />
-                                                        )}
-                                                        <svg class="performance__play" viewBox="0 0 24 24" width="24" height="24" fill="none">
-                                                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
-                                                            <path d="m10 8 6 4-6 4V8Z" fill="currentColor" />
-                                                        </svg>
-                                                    </span>
-                                                    <span class="performance__info">
-                                                        <span class="performance__title">{performance.title}</span>
-                                                        {performance.duration && <span class="performance__duration">{performance.duration}</span>}
-                                                    </span>
-                                                    <span class="performance__arrow" aria-hidden="true">↗</span>
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ol>
-                                ) : (
-                                    <p class="performances__empty">Individual performances aren’t available right now. <a href={show.watchUrl} target="_blank" rel="noopener">Watch the playlist ↗</a></p>
-                                )}
-                            </section>
-                        </article>
-                    </li>
-                ))}
-            </ol>
-        ) : (
-            <section class="empty-state" aria-labelledby="empty-state-title">
-                <p class="empty-state__signal" aria-hidden="true"></p>
-                <div>
-                    <h2 id="empty-state-title">Loading error</h2>
-                    <p>
-                        The recordings could not be loaded right now. Please
-                        check back soon.
-                    </p>
-                </div>
-            </section>
-        )}
-    </main>
+							<section
+								class="performances"
+								aria-labelledby={`performances-${show.playlistId}`}
+							>
+								<h3 id={`performances-${show.playlistId}`}>Performances</h3>
+								{show.performances.length > 0 ? (
+									<ol class="performances__list">
+										{show.performances.map((performance, index) => (
+											<li>
+												<a
+													class="performance"
+													href={performance.watchUrl}
+													target="_blank"
+													rel="noopener"
+												>
+													<span class="performance__number" aria-hidden="true">
+														{String(index + 1).padStart(2, "0")}
+													</span>
+													<span
+														class="performance__thumbnail"
+														aria-hidden="true"
+													>
+														{performance.thumbnailUrl && (
+															<img
+																src={performance.thumbnailUrl}
+																width="320"
+																height="180"
+																loading="lazy"
+																decoding="async"
+																alt=""
+															/>
+														)}
+														<svg
+															class="performance__play"
+															viewBox="0 0 24 24"
+															width="24"
+															height="24"
+															fill="none"
+														>
+															<circle
+																cx="12"
+																cy="12"
+																r="9"
+																stroke="currentColor"
+																stroke-width="1.5"
+															/>
+															<path d="m10 8 6 4-6 4V8Z" fill="currentColor" />
+														</svg>
+													</span>
+													<span class="performance__info">
+														<span class="performance__title">
+															{performance.title}
+														</span>
+														{performance.duration && (
+															<span class="performance__duration">
+																{performance.duration}
+															</span>
+														)}
+													</span>
+													<span class="performance__arrow" aria-hidden="true">
+														↗
+													</span>
+												</a>
+											</li>
+										))}
+									</ol>
+								) : (
+									<p class="performances__empty">
+										Individual performances aren’t available right now.{" "}
+										<a href={show.watchUrl} target="_blank" rel="noopener">
+											Watch the playlist ↗
+										</a>
+									</p>
+								)}
+							</section>
+						</article>
+					</li>
+				))}
+			</ol>
+		) : (
+			<section class="empty-state" aria-labelledby="empty-state-title">
+				<p class="empty-state__signal" aria-hidden="true"></p>
+				<div>
+					<h2 id="empty-state-title">Loading error</h2>
+					<p>
+						The recordings could not be loaded right now. Please check back
+						soon.
+					</p>
+				</div>
+			</section>
+		)}
+	</main>
 </Layout>
 
 <style>
-    main {
-        --timeline-marker-size: clamp(2.75rem, 5vw, 5rem);
-        --timeline-offset: calc(var(--timeline-marker-size) + clamp(1rem, 1.5vw, 1.5rem));
-        --archive-muted: #929292;
-        --archive-rule: #2b2b2b;
-        inline-size: 100%;
-        min-block-size: 100dvh;
-        max-inline-size: 100rem;
-        margin-inline: auto;
-        padding: var(--space-intro-start) clamp(1rem, 4vw, 4rem) 6rem;
-    }
-
-    .archive-header {
-        margin-block-end: clamp(3rem, 6vw, 6rem);
-    }
-
-    h1 {
-        margin: 0;
-        font-size: var(--type-message);
-        line-height: var(--leading-message);
-        letter-spacing: var(--tracking-message);
-    }
-
-    h1 span {
-        white-space: nowrap;
-    }
-
-    .timeline {
-        position: relative;
-        display: grid;
-        list-style: none;
-        gap: clamp(4rem, 8vw, 8rem);
-        margin: 0;
-        padding: 0;
-    }
-
-    .timeline::before {
-        position: absolute;
-        inset-block: calc(var(--timeline-marker-size) / 2) 0;
-        inset-inline-start: calc(var(--timeline-marker-size) / 2 - 1px);
-        inline-size: 2px;
-        background: #454545;
-        content: "";
-    }
-
-    .timeline__item {
-        --item-accent: var(--color-signal-red);
-        position: relative;
-        min-inline-size: 0;
-        padding-inline-start: var(--timeline-offset);
-    }
-
-    .timeline__item:nth-child(3n + 2) {
-        --item-accent: var(--color-signal-yellow);
-    }
-
-    .timeline__item:nth-child(3n) {
-        --item-accent: var(--color-signal-green);
-    }
-
-    .timeline__marker {
-        position: absolute;
-        z-index: 1;
-        inset-block-start: 0;
-        inset-inline-start: 0;
-        display: grid;
-        place-items: center;
-        inline-size: var(--timeline-marker-size);
-        block-size: var(--timeline-marker-size);
-        border: 2px solid var(--item-accent);
-        background: var(--color-canvas);
-        color: var(--item-accent);
-        font-size: calc(var(--timeline-marker-size) * 0.3);
-        font-weight: 700;
-        font-synthesis-weight: auto;
-        font-variant-numeric: tabular-nums;
-        line-height: 1;
-    }
-
-    .timeline__marker-text {
-        /* Optical correction for Acid Grotesk’s numeral shapes. */
-        translate: 0.01em -0.08em;
-    }
-
-    .show {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 19.5rem);
-        grid-template-rows: auto 1fr auto;
-        column-gap: 2rem;
-        min-inline-size: 0;
-    }
-
-    .show__heading {
-        display: flex;
-        align-items: center;
-        min-inline-size: 0;
-        min-block-size: var(--timeline-marker-size);
-    }
-
-    .show__heading h2 {
-        translate: 0 -0.06em;
-    }
-
-    h2 {
-        margin: 0;
-        scroll-margin-block-start: 3rem;
-        font-size: clamp(1.5rem, 2.5vw, 2.5rem);
-        line-height: 1.1;
-        letter-spacing: -0.025em;
-        text-transform: uppercase;
-        overflow-wrap: anywhere;
-    }
-
-    .show__actions {
-        position: relative;
-        grid-column: 1;
-        grid-row: 2;
-        align-self: start;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 1rem;
-        margin-block-start: 1.25rem;
-    }
-
-    .show__action {
-        display: inline-flex;
-        flex-shrink: 0;
-        align-items: center;
-        gap: 0.5em;
-        padding: 1rem;
-        border: 2px solid var(--archive-rule);
-        color: var(--color-text);
-        font-size: clamp(0.875rem, 1.5vw, 1.5rem);
-        line-height: 1.25;
-        cursor: pointer;
-        text-decoration: none;
-        text-transform: uppercase;
-        white-space: nowrap;
-        transition: color 180ms ease, border-color 180ms ease;
-    }
-
-    .show__watch::after {
-        content: "→";
-    }
-
-    .show__action:hover {
-        border-color: var(--item-accent);
-        color: var(--item-accent);
-    }
-
-    .show__cover {
-        grid-column: 2;
-        grid-row: 1 / 3;
-        align-self: start;
-        margin: 0;
-        border: 2px solid #141414;
-    }
-
-    .show__cover img {
-        display: block;
-        inline-size: 100%;
-        block-size: auto;
-        aspect-ratio: 1;
-        object-fit: cover;
-    }
-
-    .download {
-        flex: 0 0 auto;
-        max-inline-size: 100%;
-    }
-
-    .download[open] {
-        z-index: 2;
-    }
-
-    .download__trigger {
-        list-style: none;
-    }
-
-    .download__trigger::-webkit-details-marker {
-        display: none;
-    }
-
-    .download__caret {
-        display: inline-flex;
-    }
-
-    .download[open] .download__caret {
-        rotate: 180deg;
-    }
-
-    .download__menu {
-        position: absolute;
-        z-index: 2;
-        inset-block-start: 100%;
-        inset-inline-start: 0;
-        inline-size: min(15rem, 100%);
-        margin: 0.5rem 0 0;
-        padding: 0;
-        border: 2px solid var(--archive-rule);
-        background: var(--color-canvas);
-        list-style: none;
-    }
-
-    .download__menu li + li {
-        border-block-start: 1px solid var(--archive-rule);
-    }
-
-    .download__menu a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 1rem;
-        color: var(--color-text);
-        font-size: 0.875rem;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .download__menu a:hover {
-        color: var(--item-accent);
-    }
-
-    .download__hint {
-        color: var(--archive-muted);
-    }
-
-    .performances {
-        grid-column: 1 / -1;
-        min-inline-size: 0;
-        margin-block-start: 1rem;
-    }
-
-    .performances h3 {
-        margin: 0 0 2rem;
-        color: var(--archive-muted);
-        font-size: clamp(0.875rem, 1.5vw, 1.5rem);
-        font-weight: 400;
-        line-height: 1.2;
-        text-transform: uppercase;
-    }
-
-    .performances__list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .performances__list li {
-        border-block-start: 2px solid var(--archive-rule);
-    }
-
-    .performance {
-        display: grid;
-        grid-template-columns: 2.5rem 8rem minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 1.5rem;
-        padding-block: 2.5rem;
-        color: var(--color-text);
-        text-decoration: none;
-    }
-
-    .performance__number,
-    .performance__arrow {
-        color: var(--archive-muted);
-        font-size: 1.5rem;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .performance__thumbnail {
-        position: relative;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        aspect-ratio: 16 / 9;
-        background: #191919;
-        color: var(--color-text);
-    }
-
-    .performance__thumbnail img {
-        position: absolute;
-        inset: 0;
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-        opacity: 0.65;
-        transition: opacity 180ms ease;
-    }
-
-    .performance__play {
-        position: relative;
-        filter: drop-shadow(0 1px 4px #000);
-    }
-
-    .performance__info {
-        display: grid;
-        gap: 0.5rem;
-        min-inline-size: 0;
-    }
-
-    .performance__title {
-        font-size: clamp(1.25rem, 2vw, 2rem);
-        line-height: 1.15;
-        overflow-wrap: anywhere;
-    }
-
-    .performance__duration {
-        color: #c4c4c4;
-        font-size: clamp(1rem, 1.75vw, 1.75rem);
-        font-variant-numeric: tabular-nums;
-        line-height: 1;
-    }
-
-    .performance:hover .performance__title,
-    .performance:hover .performance__arrow {
-        color: var(--item-accent);
-    }
-
-    .performance:hover img {
-        opacity: 1;
-    }
-
-    .performances__empty {
-        margin: 0;
-        padding-block: 2rem;
-        border-block-start: 2px solid var(--archive-rule);
-        color: var(--archive-muted);
-        line-height: 1.5;
-    }
-
-    .performances__empty a {
-        color: var(--color-text);
-        text-underline-offset: 0.2em;
-    }
-
-    a:focus-visible,
-    summary:focus-visible {
-        outline: 2px solid var(--item-accent, var(--color-signal-green));
-        outline-offset: 0.35rem;
-    }
-
-    .empty-state {
-        padding-block: 2rem;
-        border-block: 2px solid var(--archive-rule);
-    }
-
-    .empty-state p {
-        line-height: 1.5;
-    }
-
-    @media (max-width: 48em) {
-        .show {
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-rows: auto;
-            row-gap: 1.5rem;
-        }
-
-        .show__cover {
-            grid-column: 1;
-            grid-row: 2;
-            inline-size: min(100%, 18rem);
-        }
-
-        .show__actions {
-            grid-row: 3;
-            margin-block-start: 0;
-        }
-
-        .performances {
-            grid-row: 4;
-            margin-block-start: 0.5rem;
-        }
-
-        .performances h3 {
-            margin-block-end: 1rem;
-        }
-
-        .show__action {
-            padding: 0.875rem;
-        }
-
-        .performance {
-            grid-template-columns: 1.5rem clamp(3.5rem, 18vw, 5rem) minmax(0, 1fr) 0.75rem;
-            gap: 0.625rem;
-            padding-block: 1.5rem;
-        }
-
-        .performance__number,
-        .performance__arrow {
-            font-size: 1rem;
-        }
-
-        .performance__title {
-            font-size: 1.125rem;
-        }
-    }
-
-    @media (max-width: 30em) {
-        h1 {
-            font-size: 2.5rem;
-        }
-
-        .download__menu a {
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-    }
-
-    /* Only the narrowest phones need to stack a thumbnail above the artist. */
-    @media (max-width: 20em) {
-        .performance {
-            grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-        }
-
-        .performance__thumbnail {
-            grid-column: 2;
-            grid-row: 1;
-            inline-size: 5rem;
-        }
-
-        .performance__number,
-        .performance__arrow {
-            grid-row: 1 / 3;
-        }
-
-        .performance__arrow {
-            grid-column: 3;
-        }
-
-        .performance__info {
-            grid-column: 2;
-            grid-row: 2;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .show__action,
-        .performance__thumbnail img {
-            transition: none;
-        }
-    }
+main {
+	--timeline-marker-size: clamp(2.75rem, 5vw, 5rem);
+	--timeline-offset: calc(
+		var(--timeline-marker-size) +
+		clamp(1rem, 1.5vw, 1.5rem)
+	);
+	--archive-muted: #929292;
+	--archive-rule: #2b2b2b;
+	inline-size: 100%;
+	min-block-size: 100dvh;
+	max-inline-size: 100rem;
+	margin-inline: auto;
+	padding: var(--space-intro-start) clamp(1rem, 4vw, 4rem) 6rem;
+}
+
+.archive-header {
+	margin-block-end: clamp(3rem, 6vw, 6rem);
+}
+
+h1 {
+	margin: 0;
+	font-size: var(--type-message);
+	line-height: var(--leading-message);
+	letter-spacing: var(--tracking-message);
+}
+
+h1 span {
+	white-space: nowrap;
+}
+
+.timeline {
+	position: relative;
+	display: grid;
+	list-style: none;
+	gap: clamp(4rem, 8vw, 8rem);
+	margin: 0;
+	padding: 0;
+}
+
+.timeline::before {
+	position: absolute;
+	inset-block: calc(var(--timeline-marker-size) / 2) 0;
+	inset-inline-start: calc(var(--timeline-marker-size) / 2 - 1px);
+	inline-size: 2px;
+	background: #454545;
+	content: "";
+}
+
+.timeline__item {
+	--item-accent: var(--color-signal-red);
+	position: relative;
+	min-inline-size: 0;
+	padding-inline-start: var(--timeline-offset);
+}
+
+.timeline__item:nth-child(3n + 2) {
+	--item-accent: var(--color-signal-yellow);
+}
+
+.timeline__item:nth-child(3n) {
+	--item-accent: var(--color-signal-green);
+}
+
+.timeline__marker {
+	position: absolute;
+	z-index: 1;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: grid;
+	place-items: center;
+	inline-size: var(--timeline-marker-size);
+	block-size: var(--timeline-marker-size);
+	border: 2px solid var(--item-accent);
+	background: var(--color-canvas);
+	color: var(--item-accent);
+	font-size: calc(var(--timeline-marker-size) * 0.3);
+	font-weight: 700;
+	font-synthesis-weight: auto;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.timeline__marker-text {
+	/* Optical correction for Acid Grotesk’s numeral shapes. */
+	translate: 0.01em -0.08em;
+}
+
+.show {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(10rem, 20vw, 19.5rem);
+	grid-template-rows: auto 1fr auto;
+	column-gap: 2rem;
+	min-inline-size: 0;
+}
+
+.show__heading {
+	display: flex;
+	align-items: center;
+	min-inline-size: 0;
+	min-block-size: var(--timeline-marker-size);
+}
+
+.show__heading h2 {
+	translate: 0 -0.06em;
+}
+
+h2 {
+	margin: 0;
+	scroll-margin-block-start: 3rem;
+	font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+.show__actions {
+	position: relative;
+	grid-column: 1;
+	grid-row: 2;
+	align-self: start;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-block-start: 1.25rem;
+}
+
+.show__action {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.5em;
+	padding: 1rem;
+	border: 2px solid var(--archive-rule);
+	color: var(--color-text);
+	font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+	line-height: 1.25;
+	cursor: pointer;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition:
+		color 180ms ease,
+		border-color 180ms ease;
+}
+
+.show__watch::after {
+	content: "→";
+}
+
+.show__action:hover {
+	border-color: var(--item-accent);
+	color: var(--item-accent);
+}
+
+.show__cover {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: start;
+	margin: 0;
+	border: 2px solid #141414;
+}
+
+.show__cover img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.download {
+	flex: 0 0 auto;
+	max-inline-size: 100%;
+}
+
+.download[open] {
+	z-index: 2;
+}
+
+.download__trigger {
+	list-style: none;
+}
+
+.download__trigger::-webkit-details-marker {
+	display: none;
+}
+
+.download__caret {
+	display: inline-flex;
+}
+
+.download[open] .download__caret {
+	rotate: 180deg;
+}
+
+.download__menu {
+	position: absolute;
+	z-index: 2;
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	inline-size: min(15rem, 100%);
+	margin: 0.5rem 0 0;
+	padding: 0;
+	border: 2px solid var(--archive-rule);
+	background: var(--color-canvas);
+	list-style: none;
+}
+
+.download__menu li + li {
+	border-block-start: 1px solid var(--archive-rule);
+}
+
+.download__menu a {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding: 1rem;
+	color: var(--color-text);
+	font-size: 0.875rem;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.download__menu a:hover {
+	color: var(--item-accent);
+}
+
+.download__hint {
+	color: var(--archive-muted);
+}
+
+.performances {
+	grid-column: 1 / -1;
+	min-inline-size: 0;
+	margin-block-start: 1rem;
+}
+
+.performances h3 {
+	margin: 0 0 2rem;
+	color: var(--archive-muted);
+	font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+	font-weight: 400;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.performances__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.performances__list li {
+	border-block-start: 2px solid var(--archive-rule);
+}
+
+.performance {
+	display: grid;
+	grid-template-columns: 2.5rem 8rem minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 1.5rem;
+	padding-block: 2.5rem;
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.performance__number,
+.performance__arrow {
+	color: var(--archive-muted);
+	font-size: 1.5rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.performance__thumbnail {
+	position: relative;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	background: #191919;
+	color: var(--color-text);
+}
+
+.performance__thumbnail img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	opacity: 0.65;
+	transition: opacity 180ms ease;
+}
+
+.performance__play {
+	position: relative;
+	filter: drop-shadow(0 1px 4px #000);
+}
+
+.performance__info {
+	display: grid;
+	gap: 0.5rem;
+	min-inline-size: 0;
+}
+
+.performance__title {
+	font-size: clamp(1.25rem, 2vw, 2rem);
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+
+.performance__duration {
+	color: #c4c4c4;
+	font-size: clamp(1rem, 1.75vw, 1.75rem);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.performance:hover .performance__title,
+.performance:hover .performance__arrow {
+	color: var(--item-accent);
+}
+
+.performance:hover img {
+	opacity: 1;
+}
+
+.performances__empty {
+	margin: 0;
+	padding-block: 2rem;
+	border-block-start: 2px solid var(--archive-rule);
+	color: var(--archive-muted);
+	line-height: 1.5;
+}
+
+.performances__empty a {
+	color: var(--color-text);
+	text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--item-accent, var(--color-signal-green));
+	outline-offset: 0.35rem;
+}
+
+.empty-state {
+	padding-block: 2rem;
+	border-block: 2px solid var(--archive-rule);
+}
+
+.empty-state p {
+	line-height: 1.5;
+}
+
+@media (max-width: 48em) {
+	.show {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		row-gap: 1.5rem;
+	}
+
+	.show__cover {
+		grid-column: 1;
+		grid-row: 2;
+		inline-size: min(100%, 18rem);
+	}
+
+	.show__actions {
+		grid-row: 3;
+		margin-block-start: 0;
+	}
+
+	.performances {
+		grid-row: 4;
+		margin-block-start: 0.5rem;
+	}
+
+	.performances h3 {
+		margin-block-end: 1rem;
+	}
+
+	.show__action {
+		padding: 0.875rem;
+	}
+
+	.performance {
+		grid-template-columns: 1.5rem clamp(3.5rem, 18vw, 5rem) minmax(0, 1fr) 0.75rem;
+		gap: 0.625rem;
+		padding-block: 1.5rem;
+	}
+
+	.performance__number,
+	.performance__arrow {
+		font-size: 1rem;
+	}
+
+	.performance__title {
+		font-size: 1.125rem;
+	}
+}
+
+@media (max-width: 30em) {
+	h1 {
+		font-size: 2.5rem;
+	}
+
+	.download__menu a {
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+}
+
+/* Only the narrowest phones need to stack a thumbnail above the artist. */
+@media (max-width: 20em) {
+	.performance {
+		grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+	}
+
+	.performance__thumbnail {
+		grid-column: 2;
+		grid-row: 1;
+		inline-size: 5rem;
+	}
+
+	.performance__number,
+	.performance__arrow {
+		grid-row: 1 / 3;
+	}
+
+	.performance__arrow {
+		grid-column: 3;
+	}
+
+	.performance__info {
+		grid-column: 2;
+		grid-row: 2;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.show__action,
+	.performance__thumbnail img {
+		transition: none;
+	}
+}
 </style>
 
 <script is:inline>
-    if (document.documentElement.dataset.downloadDocBound !== "true") {
-        document.documentElement.dataset.downloadDocBound = "true"
+if (document.documentElement.dataset.downloadDocBound !== "true") {
+	document.documentElement.dataset.downloadDocBound = "true"
 
-        document.addEventListener("pointerdown", (event) => {
-            const target = event.target
-            if (!(target instanceof Node)) return
+	document.addEventListener("pointerdown", (event) => {
+		const target = event.target
+		if (!(target instanceof Node)) return
 
-            document
-                .querySelectorAll("details.download[open]")
-                .forEach((download) => {
-                    if (!download.contains(target)) {
-                        download.removeAttribute("open")
-                    }
-                })
-        })
+		document.querySelectorAll("details.download[open]").forEach((download) => {
+			if (!download.contains(target)) {
+				download.removeAttribute("open")
+			}
+		})
+	})
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key !== "Escape") return
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return
 
-            document
-                .querySelectorAll("details.download[open]")
-                .forEach((download) => {
-                    download.removeAttribute("open")
-                })
-        })
+		document.querySelectorAll("details.download[open]").forEach((download) => {
+			download.removeAttribute("open")
+		})
+	})
 
-        document.addEventListener("click", (event) => {
-            const target = event.target
-            if (!(target instanceof Element)) return
+	document.addEventListener("click", (event) => {
+		const target = event.target
+		if (!(target instanceof Element)) return
 
-            const link = target.closest(".download__menu a")
-            if (!(link instanceof HTMLAnchorElement)) return
+		const link = target.closest(".download__menu a")
+		if (!(link instanceof HTMLAnchorElement)) return
 
-            const download = link.closest("details.download")
-            if (!(download instanceof HTMLDetailsElement)) return
+		const download = link.closest("details.download")
+		if (!(download instanceof HTMLDetailsElement)) return
 
-            download.removeAttribute("open")
-        })
-    }
+		download.removeAttribute("open")
+	})
+}
 </script>

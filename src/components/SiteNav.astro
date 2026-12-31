@@ -1,109 +1,120 @@
 ---
 interface Props {
-    animate?: boolean;
-    spaceBelow?: boolean;
+	animate?: boolean
+	spaceBelow?: boolean
 }
 
-const { animate = false, spaceBelow = false } = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const { animate = false, spaceBelow = false } = Astro.props
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/"
 const links = [
-    { href: "/", label: "Home" },
-    { href: "/about/", label: "About" },
-    { href: "/perform/", label: "Perform" },
-    { href: "/archive/", label: "Archive" },
-];
+	{ href: "/", label: "Home" },
+	{ href: "/about/", label: "About" },
+	{ href: "/perform/", label: "Perform" },
+	{ href: "/archive/", label: "Archive" },
+]
 ---
 
 <nav
-    class:list={["site-nav", { "site-nav--animate": animate, "site-nav--spaced": spaceBelow }]}
-    aria-label="Site"
+	class:list={[
+		"site-nav",
+		{ "site-nav--animate": animate, "site-nav--spaced": spaceBelow },
+	]}
+	aria-label="Site"
 >
-    {links.map(({ href, label }) => (
-        <a
-            class="site-nav__link"
-            href={href}
-            aria-current={(href.replace(/\/+$/, "") || "/") === currentPath ? "page" : undefined}
-        >{label}</a>
-    ))}
+	{links.map(({ href, label }) => (
+		<a
+			class="site-nav__link"
+			href={href}
+			aria-current={
+				(href.replace(/\/+$/, "") || "/") === currentPath ? "page" : undefined
+			}
+		>
+			{label}
+		</a>
+	))}
 </nav>
 
 <style>
-    .site-nav {
-        position: absolute;
-        z-index: 1;
-        inset-block-start: var(--space-page);
-        inset-inline-end: var(--space-page);
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 0.5rem 1rem;
-        max-inline-size: calc(100vw - 2 * var(--space-page));
-    }
+.site-nav {
+	position: absolute;
+	z-index: 1;
+	inset-block-start: var(--space-page);
+	inset-inline-end: var(--space-page);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0.5rem 1rem;
+	max-inline-size: calc(100vw - 2 * var(--space-page));
+}
 
-    .site-nav__link {
-        color: var(--color-text);
-        font-size: 0.875rem;
-        text-decoration: none;
-        text-transform: uppercase;
-        text-underline-offset: 0.4em;
-        transition: color 180ms ease;
-    }
+.site-nav__link {
+	color: var(--color-text);
+	font-size: 0.875rem;
+	text-decoration: none;
+	text-transform: uppercase;
+	text-underline-offset: 0.4em;
+	transition: color 180ms ease;
+}
 
-    .site-nav__link[href="/archive/"] {
-        /* Optical correction for the ABOUT / ARCHIVE letter shapes. */
-        margin-inline-start: -0.08em;
-    }
+.site-nav__link[href="/archive/"] {
+	/* Optical correction for the ABOUT / ARCHIVE letter shapes. */
+	margin-inline-start: -0.08em;
+}
 
-    .site-nav__link:hover {
-        color: var(--color-signal-yellow);
-    }
+.site-nav__link:hover {
+	color: var(--color-signal-yellow);
+}
 
-    .site-nav__link[aria-current="page"] {
-        color: var(--color-signal-green);
-    }
+.site-nav__link[aria-current="page"] {
+	color: var(--color-signal-green);
+}
 
-    .site-nav__link:focus-visible {
-        color: var(--color-signal-green);
-        outline: 2.5px solid var(--color-signal-green);
-        outline-offset: 0.5rem;
-    }
+.site-nav__link:focus-visible {
+	color: var(--color-signal-green);
+	outline: 2.5px solid var(--color-signal-green);
+	outline-offset: 0.5rem;
+}
 
-    @media (max-width: 40em) {
-        .site-nav {
-            position: static;
-            max-inline-size: none;
-        }
+@media (max-width: 40em) {
+	.site-nav {
+		position: static;
+		max-inline-size: none;
+	}
 
-        .site-nav--spaced {
-            margin-block-end: var(--space-page);
-        }
-    }
+	.site-nav--spaced {
+		margin-block-end: var(--space-page);
+	}
+}
 
-    @media (min-width: 48em) {
-        .site-nav__link {
-            font-size: 1rem;
-        }
-    }
+@media (min-width: 48em) {
+	.site-nav__link {
+		font-size: 1rem;
+	}
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-        .site-nav--animate {
-            animation: nav-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: 900ms;
-        }
-    }
+@media (prefers-reduced-motion: no-preference) {
+	.site-nav--animate {
+		animation: nav-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation-delay: 900ms;
+	}
+}
 
-    :global(html[data-internal-nav]) .site-nav--animate {
-        animation: none;
-    }
+:global(html[data-internal-nav]) .site-nav--animate {
+	animation: none;
+}
 
-    @keyframes nav-fade-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
+@keyframes nav-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
 
-    @media (prefers-reduced-motion: reduce) {
-        .site-nav__link {
-            transition: none;
-        }
-    }
+@media (prefers-reduced-motion: reduce) {
+	.site-nav__link {
+		transition: none;
+	}
+}
 </style>

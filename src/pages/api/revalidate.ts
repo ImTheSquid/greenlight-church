@@ -19,7 +19,9 @@ export async function GET({ request }: APIContext): Promise<Response> {
 	)
 
 	return new Response(
-		results.map(({ path, status }) => `${path} revalidated (${status})`).join("\n"),
+		results
+			.map(({ path, status }) => `${path} revalidated (${status})`)
+			.join("\n"),
 		{ status: results.every(({ ok }) => ok) ? 200 : 502 },
 	)
 }

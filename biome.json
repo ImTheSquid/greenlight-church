@@ -27,12 +27,12 @@
 	"html": {
 		"experimentalFullSupportEnabled": true,
 		"formatter": {
-			"enabled": true
+			"enabled": true,
+			"whitespaceSensitivity": "ignore"
 		}
 	},
 	"linter": {
-		"enabled": true,
-		"includes": ["src/pages/about.astro", "src/pages/perform.astro"]
+		"enabled": true
 	},
 	"assist": {
 		"enabled": false

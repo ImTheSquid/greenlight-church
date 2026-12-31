@@ -78,6 +78,20 @@ test("does not add spaces around punctuation or between intentionally joined wor
 	assert.equal(compiledMarkup(formatted(source)), compiledMarkup(source))
 })
 
+test("does not turn multiline text boundaries into rendered spaces", () => {
+	const source = `<p>
+	<span>First line</span>
+	<span>
+		Second line.
+	</span>
+	A <a href="/">linked phrase</a> here.
+</p>`
+	const result = formatted(protectCopySpacing(source))
+	assert.equal(compiledMarkup(result), compiledMarkup(source))
+	assert.equal(protectCopySpacing(result), result)
+	assert.equal(formatted(result), result)
+})
+
 test("leaves indentation, code blocks, attributes, and scripts alone", () => {
 	const source = `---
 const copy = " spaced "
@@ -92,7 +106,7 @@ Some text.
 	assert.equal(protectCopySpacing(source), source)
 })
 
-test("all scoped page paragraphs keep their compiled spacing after another format", () => {
+test("all project Astro paragraphs keep their compiled spacing after another format", () => {
 	for (const file of defaultFiles) {
 		for (const paragraph of paragraphs(file)) {
 			assert.equal(

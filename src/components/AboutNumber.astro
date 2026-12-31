@@ -14,34 +14,34 @@ const circleColor: Record<Props["color"], string> = {
 ---
 
 <span
-    class="about-number"
-    style={`--circle-color: ${circleColor[color]}`}
-    aria-hidden="true"
+	class="about-number"
+	style={`--circle-color: ${circleColor[color]}`}
+	aria-hidden="true"
 >
-    {number}
+	{number}
 </span>
 
 <style>
-    .about-number {
-        flex-shrink: 0;
-        text-align: center;
-        flex: 0 0 auto;
-        inline-size: 1.75rlh;
-        block-size: 1.75rlh;
-        aspect-ratio: 1 / 1;
-        border: 2px solid currentColor;
-        border-radius: 999px;
-        color: var(--circle-color);
-        font-size: 1rem;
-        font-weight: 500;
-        position: relative;
-        translate: 0 0.15rlh;
-        line-height: 1.375rlh;
-    }
+.about-number {
+	flex-shrink: 0;
+	text-align: center;
+	flex: 0 0 auto;
+	inline-size: 1.75rlh;
+	block-size: 1.75rlh;
+	aspect-ratio: 1 / 1;
+	border: 2px solid currentColor;
+	border-radius: 999px;
+	color: var(--circle-color);
+	font-size: 1rem;
+	font-weight: 500;
+	position: relative;
+	translate: 0 0.15rlh;
+	line-height: 1.375rlh;
+}
 
-    @media (min-width: 100em) {
-      .about-number {
-        translate: 0 0.2rlh;
-      }
-    }
+@media (min-width: 100em) {
+	.about-number {
+		translate: 0 0.2rlh;
+	}
+}
 </style>

@@ -3,8 +3,9 @@ import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { parse } from "@astrojs/compiler-rs"
 import { smartquotes } from "smartypants"
+import { astroFiles } from "./format-targets.mjs"
 
-export const defaultFiles = ["src/pages/about.astro", "src/pages/perform.astro"]
+export const defaultFiles = astroFiles()
 const skippedTags = new Set([
 	"script",
 	"style",
@@ -195,7 +196,7 @@ function main() {
 	if (write)
 		console.log(`Converted ${count} copy quote${count === 1 ? "" : "s"}.`)
 	else if (count) {
-		console.error("Run pnpm format to fix copy quotes in the scoped pages.")
+		console.error("Run pnpm format to fix copy quotes in Astro files.")
 		process.exitCode = 1
 	}
 }

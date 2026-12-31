@@ -6,12 +6,14 @@ type AlbumMetadata = {
 }
 
 /** The same manifest the audio server uses to build album downloads. */
-export async function getAlbumMetadata(): Promise<Record<string, AlbumMetadata>> {
+export async function getAlbumMetadata(): Promise<
+	Record<string, AlbumMetadata>
+> {
 	try {
 		const response = await fetch(`${ALBUM_HOST}/albums.json`, {
 			signal: AbortSignal.timeout(8000),
 		})
-		return response.ok ? (await response.json()) : {}
+		return response.ok ? await response.json() : {}
 	} catch {
 		return {}
 	}
@@ -28,13 +30,16 @@ export async function getArchivedAlbum(slug: string, metadata?: AlbumMetadata) {
 					signal: AbortSignal.timeout(8000),
 				})
 				if (response.status !== 200 && response.status !== 202) return null
-				const bytes = response.status === 200
-					? Number(response.headers.get("content-length")) : 0
-				const size = bytes > 0
-					? bytes >= 1024 ** 3
-						? `${(bytes / 1024 ** 3).toFixed(1)}GB`
-						: `${Math.round(bytes / 1024 ** 2)}MB`
-					: ""
+				const bytes =
+					response.status === 200
+						? Number(response.headers.get("content-length"))
+						: 0
+				const size =
+					bytes > 0
+						? bytes >= 1024 ** 3
+							? `${(bytes / 1024 ** 3).toFixed(1)}GB`
+							: `${Math.round(bytes / 1024 ** 2)}MB`
+						: ""
 				return { url, size }
 			}),
 		)
@@ -45,9 +50,10 @@ export async function getArchivedAlbum(slug: string, metadata?: AlbumMetadata) {
 			metadata?.cover,
 			...(metadata?.tracks ?? []).map((track) => track.file),
 		]
-		const recordedDate = paths
-			.map((path) => path?.match(/\/(\d{4}-\d{2}-\d{2})\//)?.[1])
-			.find(Boolean) ?? ""
+		const recordedDate =
+			paths
+				.map((path) => path?.match(/\/(\d{4}-\d{2}-\d{2})\//)?.[1])
+				.find(Boolean) ?? ""
 		return {
 			coverUrl: metadata?.cover
 				? `${ALBUM_HOST}/audio/${metadata.cover.split("/").map(encodeURIComponent).join("/")}`

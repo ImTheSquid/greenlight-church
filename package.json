@@ -10,12 +10,12 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
-		"format": "node scripts/copy-quotes.mjs --write && node scripts/copy-spacing.mjs --write && biome format --write src/pages/about.astro src/pages/perform.astro",
-		"format:check": "biome format src/pages/about.astro src/pages/perform.astro && node scripts/copy-quotes.mjs && node scripts/copy-spacing.mjs",
-		"lint": "biome lint src/pages/about.astro src/pages/perform.astro && node scripts/copy-quotes.mjs && node scripts/copy-spacing.mjs",
-		"lint:fix": "node scripts/copy-quotes.mjs --write && node scripts/copy-spacing.mjs --write && biome lint --write src/pages/about.astro src/pages/perform.astro",
+		"format": "node scripts/copy-quotes.mjs --write && node scripts/copy-spacing.mjs --write && biome format --write .",
+		"format:check": "biome format . && node scripts/copy-quotes.mjs && node scripts/copy-spacing.mjs",
+		"lint": "biome lint . && node scripts/copy-quotes.mjs && node scripts/copy-spacing.mjs",
+		"lint:fix": "node scripts/copy-quotes.mjs --write && node scripts/copy-spacing.mjs --write && biome lint --write .",
 		"test:copy-quotes": "node --test scripts/copy-quotes.test.mjs",
-		"test:format": "node --test scripts/copy-quotes.test.mjs scripts/copy-spacing.test.mjs"
+		"test:format": "node --test scripts/*.test.mjs"
 	},
 	"dependencies": {
 		"@astrojs/vercel": "^11.0.10",
