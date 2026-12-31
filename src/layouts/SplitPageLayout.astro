@@ -6,9 +6,10 @@ import Layout from "./Layout.astro"
 interface Props {
     image: ImageMetadata
     imageAlt?: string
+    uppercaseHeadings?: boolean
 }
 
-const { image, imageAlt = "" } = Astro.props
+const { image, imageAlt = "", uppercaseHeadings = false } = Astro.props
 ---
 
 <Layout>
@@ -24,7 +25,7 @@ const { image, imageAlt = "" } = Astro.props
             />
             <div class="split__content">
                 <h1><slot name="title" /></h1>
-                <div class="prose">
+                <div class:list={["prose", { "prose--uppercase": uppercaseHeadings }]}>
                     <slot />
                 </div>
             </div>
@@ -34,6 +35,7 @@ const { image, imageAlt = "" } = Astro.props
 
 <style>
     main {
+        --space-split-start: var(--space-intro-start);
         display: flex;
         flex-direction: column;
         gap: var(--space-page);
@@ -41,7 +43,7 @@ const { image, imageAlt = "" } = Astro.props
         min-block-size: 100dvh;
         max-inline-size: 72rem;
         margin-inline: auto;
-        padding-block: var(--space-intro-start)
+        padding-block: var(--space-split-start)
             calc(var(--space-intro-start) + 2rem);
         padding-inline: var(--space-page);
     }
@@ -49,10 +51,31 @@ const { image, imageAlt = "" } = Astro.props
     .prose :global(p) {
         margin: 0;
         color: var(--color-text);
-        font-size: 1.175rem;
+        font-size: var(--prose-font-size);
         line-height: 1.55;
         letter-spacing: normal;
         text-wrap: pretty;
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+        margin-block: 0;
+        padding-inline-start: 1.5em;
+        font-size: var(--prose-font-size);
+        line-height: 1.55;
+    }
+
+    .prose :global(ul > li::marker) {
+        color: var(--color-signal-green);
+    }
+
+    .prose :global(h1) {
+        margin-block: 1.5rem 0.5rem;
+    }
+
+    .prose--uppercase :global(h1),
+    .prose--uppercase :global(h2) {
+        text-transform: uppercase;
     }
 
     .prose :global(h2) {
@@ -93,7 +116,7 @@ const { image, imageAlt = "" } = Astro.props
         order: 1;
     }
 
-    @media (min-width: 40em) {
+    @media (width > 40em) {
         main {
             block-size: 100svh;
             padding-block-end: 0;
@@ -110,7 +133,7 @@ const { image, imageAlt = "" } = Astro.props
         .split__content {
             flex: 1 1 auto;
             max-inline-size: 42rem;
-            block-size: calc(100svh - var(--space-intro-start));
+            block-size: calc(100svh - var(--space-split-start));
             overflow-y: auto;
             padding-block-end: 3rem;
             padding-inline-end: clamp(2rem, 3vw, 3rem);
@@ -125,6 +148,10 @@ const { image, imageAlt = "" } = Astro.props
     }
 
     @media (min-width: 48em) and (max-height: 60em) {
+        main {
+            --space-split-start: 0px;
+        }
+
         .split {
             inline-size: 100vw;
             margin-inline: calc(
@@ -134,25 +161,27 @@ const { image, imageAlt = "" } = Astro.props
 
         .split__content {
             max-inline-size: none;
+            padding-block-start: var(--space-intro-start);
             padding-inline-start: var(--space-page);
             padding-inline-end: clamp(2rem, 4vw, 4rem);
         }
 
         .split__image {
-            margin-block-start: calc(-1 * var(--space-intro-start));
+            margin-block-start: calc(-1 * var(--space-split-start));
             inline-size: auto;
             block-size: 100svh;
         }
 
-        .prose :global(h2 + p),
-        .prose :global(h2 + p + p),
-        .prose :global(h2 + p + p + p) {
+        .prose :global(.principle-heading + p),
+        .prose :global(.principle-heading + p + p),
+        .prose :global(.principle-heading + p + p + p) {
             margin-left: 3rem;
         }
     }
 
     @media (min-width: 48em) and (max-width: 75em) and (min-height: 48.01em) {
         main {
+            --space-split-start: var(--space-intro-start);
             padding-block-end: 0;
             block-size: 100dvh;
             overflow-y: visible;
@@ -172,6 +201,7 @@ const { image, imageAlt = "" } = Astro.props
         .split__content {
             max-inline-size: 42rem;
             padding-inline: var(--space-page);
+            padding-block-start: 0;
             block-size: auto;
             overflow-y: visible;
             padding-block-end: 0;
@@ -192,6 +222,7 @@ const { image, imageAlt = "" } = Astro.props
 
     @media (min-width: 100em) {
         main {
+            --space-split-start: 0px;
             block-size: auto;
             padding-block-end: calc(var(--space-intro-start) + 2rem);
             overflow-y: visible;
@@ -207,12 +238,14 @@ const { image, imageAlt = "" } = Astro.props
             display: block;
             block-size: auto;
             overflow-y: visible;
+            padding-block-start: var(--space-intro-start);
             padding-block-end: 0;
             padding-inline-start: 0;
             max-inline-size: none;
         }
 
         .split__content .prose {
+            --prose-font-size: 1.25rem;
             display: block;
             margin-block-start: var(--space-page);
         }
@@ -223,7 +256,7 @@ const { image, imageAlt = "" } = Astro.props
 
         .split__image {
             float: right;
-            margin-block-start: 0;
+            margin-block-start: var(--space-intro-start);
             margin-block-end: clamp(1rem, 1.5vw, 1.5rem);
             margin-inline: clamp(2rem, 3vw, 3rem) 0;
             inline-size: min(40%, 30rem);
@@ -236,10 +269,6 @@ const { image, imageAlt = "" } = Astro.props
 
         .prose :global(hr) {
           margin-block: 2.5rem;
-        }
-
-        .prose :global(p) {
-          font-size: 1.25rem;
         }
     }
 
@@ -256,6 +285,7 @@ const { image, imageAlt = "" } = Astro.props
     }
 
     .prose {
+        --prose-font-size: 1.175rem;
         display: flex;
         flex-direction: column;
         gap: clamp(1rem, 1.5vw, 1.5rem);
