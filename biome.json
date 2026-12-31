@@ -32,16 +32,7 @@
 	},
 	"linter": {
 		"enabled": true,
-		"includes": [
-			"src/pages/about.astro",
-			"src/pages/archive.astro",
-			"src/pages/perform.astro"
-		],
-		"rules": {
-			"style": {
-				"noDescendingSpecificity": "off"
-			}
-		}
+		"includes": ["src/pages/about.astro", "src/pages/perform.astro"]
 	},
 	"assist": {
 		"enabled": false

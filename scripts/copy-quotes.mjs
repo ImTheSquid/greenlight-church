@@ -4,11 +4,7 @@ import { pathToFileURL } from "node:url"
 import { parse } from "@astrojs/compiler-rs"
 import { smartquotes } from "smartypants"
 
-export const defaultFiles = [
-	"src/pages/about.astro",
-	"src/pages/archive.astro",
-	"src/pages/perform.astro",
-]
+export const defaultFiles = ["src/pages/about.astro", "src/pages/perform.astro"]
 const skippedTags = new Set([
 	"script",
 	"style",
