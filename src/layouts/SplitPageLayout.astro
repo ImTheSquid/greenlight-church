@@ -284,6 +284,12 @@ const { image, imageAlt = "", uppercaseHeadings = false } = Astro.props
         font-weight: inherit;
     }
 
+    @media (min-width: 75em) {
+        h1 {
+            font-size: min(var(--type-message), 3.5rem);
+        }
+    }
+
     .prose {
         --prose-font-size: 1.175rem;
         display: flex;
