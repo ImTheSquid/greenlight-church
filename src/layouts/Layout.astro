@@ -72,7 +72,8 @@ const image = "/opengraph-image.png"
 
 html {
 	background: var(--color-canvas);
-	overflow-x: clip;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
 	font-synthesis-weight: none;
 }
 
@@ -80,6 +81,7 @@ body {
 	min-inline-size: 0;
 	min-block-size: 100%;
 	margin: 0;
+	overflow-x: clip;
 	background: var(--color-canvas);
 	color: var(--color-text);
 	font-family: var(--font-display);

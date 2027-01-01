@@ -134,6 +134,7 @@ main {
 		max-inline-size: 42rem;
 		block-size: calc(100svh - var(--space-split-start));
 		overflow-y: auto;
+		scrollbar-gutter: stable;
 		padding-block-end: 3rem;
 		padding-inline-end: clamp(2rem, 3vw, 3rem);
 	}
@@ -149,14 +150,13 @@ main {
 @media (min-width: 48em) and (max-height: 60em) {
 	main {
 		--space-split-start: 0px;
+		max-inline-size: none;
+		padding-inline: 0;
 	}
 
 	.split {
-		inline-size: 100vw;
-		margin-inline: calc(
-			-1 *
-			(var(--space-page) + (100vw - min(72rem, 100vw)) / 2)
-		);
+		inline-size: 100%;
+		margin-inline: 0;
 	}
 
 	.split__content {
@@ -182,6 +182,8 @@ main {
 @media (min-width: 48em) and (max-width: 75em) and (min-height: 48.01em) {
 	main {
 		--space-split-start: var(--space-intro-start);
+		max-inline-size: none;
+		padding-inline: 0;
 		padding-block-end: 0;
 		block-size: 100dvh;
 		overflow-y: visible;
@@ -189,11 +191,8 @@ main {
 
 	.split {
 		flex-direction: column;
-		inline-size: 100vw;
-		margin-inline: calc(
-			-1 *
-			(var(--space-page) + (100vw - min(72rem, 100vw)) / 2)
-		);
+		inline-size: 100%;
+		margin-inline: 0;
 		flex: 1 1 auto;
 		min-block-size: 0;
 		gap: 2rem;
@@ -205,6 +204,7 @@ main {
 		padding-block-start: 0;
 		block-size: auto;
 		overflow-y: visible;
+		scrollbar-gutter: auto;
 		padding-block-end: 0;
 	}
 
@@ -224,6 +224,8 @@ main {
 @media (min-width: 100em) {
 	main {
 		--space-split-start: 0px;
+		max-inline-size: 72rem;
+		padding-inline: var(--space-page);
 		block-size: auto;
 		padding-block-end: calc(var(--space-intro-start) + 2rem);
 		overflow-y: visible;
@@ -239,6 +241,7 @@ main {
 		display: block;
 		block-size: auto;
 		overflow-y: visible;
+		scrollbar-gutter: auto;
 		padding-block-start: var(--space-intro-start);
 		padding-block-end: 0;
 		padding-inline-start: 0;
