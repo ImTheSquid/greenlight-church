@@ -3,6 +3,11 @@ import { Font } from "astro:assets"
 import { ClientRouter } from "astro:transitions"
 import Analytics from "@vercel/analytics/astro"
 
+interface Props {
+	scrollbarGutter?: boolean
+}
+
+const { scrollbarGutter = true } = Astro.props
 const title = "Green Light"
 const description =
 	"Green Light is a multi-genre radio show based in San Francisco."
@@ -10,7 +15,10 @@ const image = "/opengraph-image.png"
 ---
 
 <!doctype html>
-<html lang="en">
+<html
+	lang="en"
+	data-scrollbar-gutter={scrollbarGutter ? "stable" : undefined}
+>
 	<head>
 		<meta charset="utf-8">
 		<ClientRouter />
@@ -72,19 +80,28 @@ const image = "/opengraph-image.png"
 
 html {
 	background: var(--color-canvas);
-	overflow-y: auto;
-	scrollbar-gutter: stable;
+	overflow-x: clip;
 	font-synthesis-weight: none;
 }
 
+html[data-scrollbar-gutter="stable"] {
+	overflow-x: auto;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+}
+
 body {
+	position: relative;
 	min-inline-size: 0;
 	min-block-size: 100%;
 	margin: 0;
-	overflow-x: clip;
 	background: var(--color-canvas);
 	color: var(--color-text);
 	font-family: var(--font-display);
+}
+
+html[data-scrollbar-gutter="stable"] body {
+	overflow-x: clip;
 }
 
 h1,

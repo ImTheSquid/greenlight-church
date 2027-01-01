@@ -28,64 +28,66 @@ const embedSrc = showVideo
 	: null
 ---
 
-<Layout>
-	<main data-next-show-anchor={NEXT_SHOW_ANCHOR}>
-		<SiteNav animate />
+<Layout scrollbarGutter={false}>
+	<div class="page-scroll">
+		<main data-next-show-anchor={NEXT_SHOW_ANCHOR}>
+			<SiteNav animate />
 
-		{embedSrc && (
-			<iframe
-				width="560"
-				height="315"
-				src={embedSrc}
-				title="YouTube video player"
-				frameborder="0"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allowfullscreen
-			></iframe>
-		)}
+			{embedSrc && (
+				<iframe
+					width="560"
+					height="315"
+					src={embedSrc}
+					title="YouTube video player"
+					frameborder="0"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					referrerpolicy="strict-origin-when-cross-origin"
+					allowfullscreen
+				></iframe>
+			)}
 
-		<p class="intro-copy">
-			<span class="intro-line" style="--line-index: 0;">
-				<span class="intro-line__text">
-					<strong class="green">Green Light</strong>
-					{" "}
-					is a multi-genre radio
+			<p class="intro-copy">
+				<span class="intro-line" style="--line-index: 0;">
+					<span class="intro-line__text">
+						<strong class="green">Green Light</strong>
+						{" "}
+						is a multi-genre radio
+					</span>
 				</span>
-			</span>
-			<span class="intro-line" style="--line-index: 1;">
-				<span class="intro-line__text">
-					series based in{" "}
-					<strong class="yellow">San Francisco</strong>
-					,
+				<span class="intro-line" style="--line-index: 1;">
+					<span class="intro-line__text">
+						series based in{" "}
+						<strong class="yellow">San Francisco</strong>
+						,
+					</span>
 				</span>
-			</span>
-			<span class="intro-line" style="--line-index: 2;">
-				<span class="intro-line__text">streaming every other Friday:</span>
-			</span>
-			<span class="intro-line" style="--line-index: 3;">
-				<span class="intro-line__text">
-					next at 9PM PT on{" "}
-					<strong class="red">{showDateLabel}</strong>
-					.
+				<span class="intro-line" style="--line-index: 2;">
+					<span class="intro-line__text">streaming every other Friday:</span>
 				</span>
-			</span>
-		</p>
+				<span class="intro-line" style="--line-index: 3;">
+					<span class="intro-line__text">
+						next at 9PM PT on{" "}
+						<strong class="red">{showDateLabel}</strong>
+						.
+					</span>
+				</span>
+			</p>
 
-		<p class="archives-link">
-			<a
-				class="archives-link__anchor"
-				href="https://www.youtube.com/@GreenLightDotChurch"
-				target="_blank"
-			>
-				Watch on YouTube
-			</a>
-		</p>
+			<p class="archives-link">
+				<a
+					class="archives-link__anchor"
+					href="https://www.youtube.com/@GreenLightDotChurch"
+					target="_blank"
+				>
+					Watch on YouTube
+				</a>
+			</p>
 
-		<Gallery />
+			<Gallery />
 
-		{!showVideo && <Countdown date={showDate.toISOString()} />}
-	</main>
+			{!showVideo && <Countdown date={showDate.toISOString()} />}
+		</main>
+	</div>
 
 	<aside class="marquee" aria-hidden="true">
 		<div class="marquee__track">
@@ -103,14 +105,46 @@ const embedSrc = showVideo
 </Layout>
 
 <style>
+.page-scroll {
+	block-size: calc(100dvh - var(--marquee-block-size));
+	overflow-x: hidden;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+}
+
+.page-scroll:has(iframe) {
+	block-size: 100dvh;
+}
+
+.page-scroll:has(iframe) + .marquee {
+	display: none;
+}
+
 main {
-	min-block-size: 100dvh;
-	padding-block: var(--space-intro-start)
-		calc(var(--marquee-block-size) + var(--space-intro-start));
+	position: relative;
+	min-block-size: 100%;
+	padding-block: var(--space-intro-start);
 	padding-inline: var(--space-page);
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-page);
+}
+
+@media (pointer: coarse) {
+	.page-scroll,
+	.page-scroll:has(iframe) {
+		block-size: auto;
+		overflow: visible;
+		scrollbar-gutter: auto;
+	}
+
+	main {
+		min-block-size: 100dvh;
+		padding-block-end: calc(
+			var(--marquee-block-size) +
+			var(--space-intro-start)
+		);
+	}
 }
 
 iframe {
@@ -119,10 +153,6 @@ iframe {
 	aspect-ratio: 16 / 9;
 	margin-block-start: calc(var(--space-page) * 2);
 	margin-block-end: calc(var(--space-page) * 3);
-}
-
-main:has(iframe) + .marquee {
-	display: none;
 }
 
 .intro-copy {
