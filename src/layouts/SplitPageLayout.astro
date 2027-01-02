@@ -7,13 +7,19 @@ interface Props {
 	image: ImageMetadata
 	imageAlt?: string
 	uppercaseHeadings?: boolean
+	prettyHeadings?: boolean
 }
 
-const { image, imageAlt = "", uppercaseHeadings = false } = Astro.props
+const {
+	image,
+	imageAlt = "",
+	uppercaseHeadings = false,
+	prettyHeadings = false,
+} = Astro.props
 ---
 
 <Layout>
-	<main>
+	<main class:list={{ "pretty-headings": prettyHeadings }}>
 		<SiteNav />
 		<div class="split">
 			<img
@@ -45,6 +51,11 @@ main {
 	margin-inline: auto;
 	padding-block: var(--space-split-start) calc(var(--space-intro-start) + 2rem);
 	padding-inline: var(--space-page);
+}
+
+.pretty-headings :global(h1),
+.pretty-headings :global(h2) {
+	text-wrap: pretty;
 }
 
 .prose :global(p) {
