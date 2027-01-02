@@ -130,6 +130,16 @@ main {
 	gap: var(--space-page);
 }
 
+main:has(iframe) {
+	padding-block-start: calc(var(--space-page) + 2.25rem);
+}
+
+@media (max-width: 40em) {
+	main:has(iframe) {
+		padding-block-start: var(--space-page);
+	}
+}
+
 @media (pointer: coarse) {
 	.page-scroll,
 	.page-scroll:has(iframe) {
@@ -149,9 +159,11 @@ main {
 
 iframe {
 	width: 100%;
+	max-width: 77.5rem;
 	height: auto;
 	aspect-ratio: 16 / 9;
-	margin-block-start: calc(var(--space-page) * 2);
+	margin-inline: auto;
+	margin-block-start: 0;
 	margin-block-end: calc(var(--space-page) * 3);
 }
 
